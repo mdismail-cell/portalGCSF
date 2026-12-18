@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:1.1rem 1.2rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#0e2836;line-height:1.5}
+  p{margin:0 0 1rem;color:#5d7180}
+  form{display:grid;gap:.85rem}
+  label{display:grid;gap:.3rem;font-weight:600;font-size:.85rem;color:#2c4655}
+  small{font-weight:500;color:#5d7180}
+  input{width:100%;padding:.6rem .7rem;border:1px solid #cfdade;border-radius:9px;font:inherit}
+  input:focus{outline:none;border-color:#0d6b58;box-shadow:0 0 0 3px rgba(13,107,88,.15)}
+  .row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.3rem}
+  button{border:0;border-radius:9px;padding:.6rem 1rem;font:inherit;font-weight:700;cursor:pointer}
+  .primary{background:#0d6b58;color:#fff}
+  .primary:disabled{opacity:.55;cursor:wait}
+  .ghost{background:#eef3f4;color:#0e2836}
+  .msg{padding:.6rem .75rem;border-radius:9px;font-weight:600;font-size:.85rem}
+  .msg.err{background:#fbe8e4;color:#b93a26}
+  .msg.ok{background:#e3f3ea;color:#1f7a4d}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+  <p>Cipta tab GCSF_*, isi 13 unit dan tambah atau kemas kini akaun pentadbir. Pentadbir lain dan data sedia ada tidak terjejas.</p>
+  <form id="f" novalidate>
+    <label>ID pentadbir
+      <input name="id" required minlength="6" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Contoh: PENSYARAH1">
+      <small>6 hingga 12 aksara, huruf dan/atau nombor sahaja.</small>
+    </label>
+    <label>Nama penuh
+      <input name="name" required maxlength="120">
+    </label>
+    <label>Kata laluan
+      <input name="password" type="password" required minlength="6" maxlength="12" autocomplete="new-password">
+      <small>6 hingga 12 aksara.</small>
+    </label>
+    <div id="msg" class="msg" role="alert" hidden></div>
+    <div class="row">
+      <button type="button" class="ghost" onclick="google.script.host.close()">Tutup</button>
+      <button type="submit" class="primary" id="go">Simpan</button>
+    </div>
+  </form>
+<script>
+  const NONCE = '<?= nonce ?>';
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  const show = (text, ok) => { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.hidden = false; };
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const el = f.elements;
+    const id = el.id.value.trim().toUpperCase(), name = el.name.value.trim(), password = el.password.value;
+    if (!/^[A-Z0-9]{6,12}$/.test(id)) return show('ID pentadbir mesti 6 hingga 12 aksara (huruf dan/atau nombor sahaja).');
+    if (!name) return show('Masukkan nama penuh.');
+    if (password.length < 6 || password.length > 12) return show('Kata laluan mesti 6 hingga 12 aksara.');
+    go.disabled = true; go.textContent = 'Menyimpan…'; msg.hidden = true;
+    google.script.run
+      .withSuccessHandler(text => {
+        show(text + ' Dialog ini kini boleh ditutup.', true);
+        f.querySelectorAll('input').forEach(i => { i.disabled = true; });
+        go.hidden = true;
+      })
+      .withFailureHandler(err => {
+        show(String((err && err.message) || err).replace(/^(Exception|Error):\s*/, ''));
+        go.disabled = false; go.textContent = 'Simpan';
+      })
+      .setupFromEditor({nonce:NONCE, id, name, password});
+  });
+</script>
+</body>
+</html>

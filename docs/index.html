@@ -1,0 +1,2545 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base target="_top">
+<title>Portal GCSF2013</title>
+<meta name="description" content="Portal ulang kaji GCSF 2013 · Human Structure & Function">
+<meta name="theme-color" content="#0a1f2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GCSF2013">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f6;--surface:#fff;--ink:#0e2836;--ink-2:#2c4655;--muted:#5d7180;--line:#e2e9ec;--line-2:#cfdade;
+  --brand:#0d6b58;--brand-600:#0a5a4a;--brand-soft:#e2f2ec;--brand-ink:#0a4a3d;
+  --navy:#0a1f2c;--navy-2:#11303f;--accent:#f0a43a;--accent-soft:#fdf1de;--accent-ink:#7a4a06;
+  --sky-soft:#e5eff8;--sky-ink:#1d4f7a;
+  --good:#1f7a4d;--good-soft:#e3f3ea;--warn:#9a6212;--warn-soft:#fbf0dc;--danger:#b93a26;--danger-soft:#fbe8e4;
+  --ring-track:#e3ebee;--ring-fill:var(--brand);
+  --shadow-sm:0 1px 2px rgba(14,40,54,.06);--shadow:0 12px 32px -14px rgba(14,40,54,.22);--shadow-lg:0 30px 70px -24px rgba(6,24,34,.45);
+  --r:16px
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.03em;font-weight:800}
+h2{font-size:1.2rem;line-height:1.3;letter-spacing:-.015em;font-weight:750}
+h3{font-size:1rem;line-height:1.35;font-weight:700}
+p{color:var(--muted)}
+small{color:var(--muted);font-size:.8rem}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{display:inline-flex;flex:none}
+.muted{color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{--spin:#fff;--spin-track:rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid transparent;border-radius:12px;padding:.66rem 1.05rem;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none;transition:transform .12s,background .2s,border-color .2s,color .2s,box-shadow .2s;position:relative;max-width:100%}
+.btn>span:not(.ic){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(13,107,88,.8)}
+.btn.primary:hover{background:var(--brand-600)}
+.btn.accent{--spin:var(--accent-ink);--spin-track:rgba(122,74,6,.25);background:var(--accent);color:#3a2504;box-shadow:0 8px 18px -10px rgba(240,164,58,.9)}
+.btn.accent:hover{background:#e6962a}
+.btn.ghost{--spin:var(--brand);--spin-track:var(--line);background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn.glass{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#fff}
+.btn.glass:hover{background:rgba(255,255,255,.18)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.block{width:100%}
+.btn.sm{padding:.45rem .75rem;font-size:.82rem;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.busy{color:transparent!important;pointer-events:none}
+.btn.busy::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--spin-track);border-top-color:var(--spin);animation:spin .7s linear infinite}
+.icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;flex:none;text-decoration:none;transition:.2s}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn:disabled{opacity:.4;cursor:not-allowed}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- form fields ---------- */
+.field{display:grid;gap:.4rem;font-weight:650;font-size:.86rem;color:var(--ink-2)}
+.field .hint{font-weight:500}
+input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-width:0;padding:.7rem .8rem;border-radius:11px;border:1px solid var(--line-2);background:#fff;font-weight:500;font-size:.95rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(13,107,88,.12)}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+.form{display:grid;gap:1.1rem}
+.form-foot{position:sticky;bottom:-1px;background:linear-gradient(transparent,#fff 28%);padding-top:1rem;margin-top:.2rem;display:flex;gap:.6rem;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.form-foot .grow{margin-right:auto}
+
+/* ---------- login ---------- */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);background:var(--bg)}
+.login-art{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 0% 0%,#14495a 0%,var(--navy) 55%);color:#fff;padding:clamp(1.6rem,5vw,4.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem}
+.login-art>*{position:relative;z-index:1}
+.login-art .orb{position:absolute;border-radius:50%;filter:blur(2px);z-index:0}
+.orb.a{width:540px;height:540px;right:-210px;bottom:-230px;border:1px solid rgba(126,214,190,.35);box-shadow:0 0 0 60px rgba(126,214,190,.06),0 0 0 120px rgba(126,214,190,.04),0 0 0 180px rgba(126,214,190,.03)}
+.orb.b{width:220px;height:220px;left:-80px;top:38%;background:radial-gradient(circle,rgba(240,164,58,.22),transparent 70%)}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.02em}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#8fe0c6,#3bb08f);color:#07352a;font-weight:800;font-size:1.15rem;box-shadow:0 8px 20px -8px rgba(59,176,143,.8)}
+.login-art h1{font-size:clamp(2.6rem,5.8vw,5.2rem);line-height:.98;letter-spacing:-.045em;max-width:11ch}
+.login-art h1 em{font-style:normal;color:#8fe0c6}
+.login-art p{color:#c4dbe3;max-width:40ch;margin-top:1rem;font-size:1.02rem}
+.ecg{width:100%;max-width:560px;height:70px;margin-top:1.6rem}
+.ecg path{fill:none;stroke:#8fe0c6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:ecg 3.6s ease-in-out infinite}
+@keyframes ecg{0%{stroke-dashoffset:900;opacity:0}10%{opacity:1}60%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.features{display:flex;flex-wrap:wrap;gap:.6rem}
+.feature{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);font-size:.85rem;font-weight:600;color:#e4f1f4}
+.login-side{display:grid;place-items:center;padding:2rem}
+.login-card{width:min(100%,400px);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.login-card h2{font-size:1.65rem;letter-spacing:-.025em}
+.login-card>p{margin:.35rem 0 1.2rem}
+.role-switch{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 1.3rem}
+.role-switch button{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem;border:1.5px solid var(--line-2);border-radius:13px;background:#fff;font-weight:700;cursor:pointer;color:var(--ink-2);transition:.15s}
+.role-switch button:hover{border-color:var(--brand)}
+.role-switch button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(13,107,88,.8)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap>.ic{position:absolute;left:.85rem;color:var(--muted);pointer-events:none}
+.input-wrap input{padding-left:2.6rem!important;height:50px}
+.input-wrap .reveal{position:absolute;right:.4rem;border:0;background:none;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:var(--muted);cursor:pointer}
+.input-wrap .reveal:hover{color:var(--brand)}
+.caps{color:var(--warn);font-weight:600;font-size:.8rem}
+.login-card .btn{height:50px;font-size:.98rem;margin-top:.3rem}
+.login-help{margin-top:1.4rem;font-size:.84rem;text-align:center}
+.alert{display:flex;gap:.55rem;align-items:flex-start;padding:.7rem .85rem;border-radius:11px;background:var(--danger-soft);color:var(--danger);font-weight:600;font-size:.88rem}
+.alert:empty{display:none}
+
+/* ---------- app shell ---------- */
+.layout{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:1.3rem .9rem;gap:1.6rem;overflow:auto}
+.sidebar .brand{padding:.2rem .45rem}
+.sidebar .brand small{display:block;color:#8fb2bf;font-weight:600;letter-spacing:.06em;font-size:.68rem}
+.nav{display:grid;gap:.25rem}
+.nav-label{font-size:.68rem;letter-spacing:.14em;color:#7e9ead;font-weight:700;padding:0 .7rem .35rem}
+.nav button{display:flex;align-items:center;gap:.75rem;width:100%;border:0;background:transparent;color:#c9dbe2;padding:.72rem .8rem;border-radius:12px;font-weight:600;cursor:pointer;text-align:left;transition:.2s;position:relative}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button[aria-current=page]{background:linear-gradient(90deg,rgba(143,224,198,.18),rgba(143,224,198,.05));color:#fff}
+.nav button[aria-current=page]::before{content:"";position:absolute;left:-.9rem;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:#8fe0c6}
+.nav button[aria-current=page] .ic{color:#8fe0c6}
+.nav .badge{margin-left:auto;background:var(--accent);color:#3a2504;font-size:.7rem;font-weight:800;border-radius:999px;padding:.05rem .45rem;min-width:1.3rem;text-align:center}
+.side-foot{margin-top:auto;display:grid;gap:.7rem;min-width:0}
+.side-foot>*{min-width:0}
+.me{display:flex;align-items:center;gap:.65rem;padding:.7rem;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.me strong{display:block;font-size:.85rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me small{color:#8fb2bf;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me>div{min-width:0}
+.side-foot .btn{background:rgba(255,255,255,.06);color:#dbe8ed;border-color:rgba(255,255,255,.1)}
+.side-foot .btn:hover{background:rgba(255,255,255,.12)}
+.avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#8fe0c6,#3bb08f);color:#07352a;font-weight:800}
+.avatar.sm{width:32px;height:32px;border-radius:10px;font-size:.82rem}
+.avatar.soft{background:var(--brand-soft);color:var(--brand-ink)}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;padding:.9rem clamp(1rem,3.5vw,2.6rem);background:rgba(242,245,246,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.topbar h2{font-size:1.05rem}
+.topbar small{display:block}
+.topbar .spacer{flex:1}
+.topbar .mobile-only{display:none}
+.content{width:100%;max-width:1240px;margin:0 auto;padding:clamp(1rem,3vw,2.2rem) clamp(1rem,3.5vw,2.6rem) 4rem}
+.enter>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view>*+*{margin-top:1.6rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:2rem;justify-content:space-between;border-radius:24px;padding:clamp(1.5rem,3.6vw,2.6rem);color:#fff;background:radial-gradient(90% 140% at 100% 0%,#1f6e66 0%,transparent 55%),linear-gradient(125deg,#0c2a3a 0%,#123e4b 55%,#155a55 100%);box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(143,224,198,.25);box-shadow:0 0 0 46px rgba(143,224,198,.05),0 0 0 92px rgba(143,224,198,.035)}
+.hero>*{position:relative;z-index:1}
+.hero-text{max-width:620px}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:#8fe0c6;margin-bottom:.55rem}
+.eyebrow.dark{color:var(--brand)}
+.hero p{color:#cfe3e8;margin-top:.65rem;font-size:1rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.hero .ring{--ring-track:rgba(255,255,255,.12);--ring-fill:#8fe0c6}
+.hero .ring-in span{color:#b9d4dc}
+
+/* ---------- ring & bars ---------- */
+.ring{position:relative;flex:none;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0}
+.ring-val{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring-in{position:relative;text-align:center;line-height:1.1}
+.ring-in strong{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em}
+.ring-in strong.sm{font-size:.85rem}
+.ring-in span{display:block;font-size:.74rem;color:var(--muted);margin-top:.25rem;font-weight:600}
+.bar{height:8px;border-radius:99px;background:#e6edf0;overflow:hidden;width:100%}
+.bar>span{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar.good>span{background:var(--good)}.bar.mid>span{background:var(--accent)}.bar.low>span{background:var(--danger)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem}
+.stat{display:flex;gap:.9rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.05rem 1.1rem;box-shadow:var(--shadow-sm)}
+.stat .ic-tile{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none}
+.stat:nth-child(2) .ic-tile{background:var(--accent-soft);color:var(--accent-ink)}
+.stat:nth-child(3) .ic-tile{background:var(--sky-soft);color:var(--sky-ink)}
+.stat:nth-child(4) .ic-tile{background:#efe9f7;color:#5b3f8c}
+.stat strong{display:block;font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.stat span{display:block;font-size:.82rem;color:var(--muted);font-weight:600}
+.stat em{display:block;font-style:normal;font-size:.75rem;color:var(--muted)}
+
+/* ---------- panels / blocks ---------- */
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.5rem,2.6vw,2rem)}
+.page-head p{margin-top:.35rem;max-width:62ch}
+.block-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.block-head .grow{flex:1}
+.count{display:inline-grid;place-items:center;min-width:1.7rem;height:1.5rem;padding:0 .45rem;border-radius:99px;background:#e6edf0;color:var(--ink-2);font-size:.76rem;font-weight:800}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:1.2rem}
+.panel.flush{padding:0;overflow:hidden}
+.panel-head{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.panel-head h2{font-size:1.02rem}
+.panel-head .grow{flex:1}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem}
+.two.even{grid-template-columns:1fr 1fr}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border-radius:99px;background:#eaf0f2;color:var(--ink-2);font-size:.76rem;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:.25rem;padding:.22rem .55rem;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.tag.accent{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.muted{background:#edf1f3;color:var(--muted)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.danger{background:var(--danger-soft);color:var(--danger)}
+.tag.sky{background:var(--sky-soft);color:var(--sky-ink)}
+.empty{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:2.4rem 1.2rem;border:1.5px dashed var(--line-2);border-radius:var(--r);background:rgba(255,255,255,.55)}
+.empty .ic-tile{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);margin-bottom:.3rem}
+.empty p{max-width:44ch;font-size:.9rem}
+.empty .btn{margin-top:.5rem}
+.note{display:flex;gap:.6rem;align-items:flex-start;padding:.75rem .9rem;border-radius:12px;background:var(--brand-soft);color:var(--brand-ink);font-size:.87rem;font-weight:600}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- unit tiles ---------- */
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1rem}
+.unit-tile{display:flex;flex-direction:column;gap:.5rem;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:1.1rem;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s;min-height:178px}
+.unit-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b8d7cd}
+.unit-tile h3{font-size:1rem}
+.unit-tile p{font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.unit-top{display:flex;justify-content:space-between;align-items:center}
+.unit-no{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--navy-2);color:#8fe0c6;font-weight:800;font-size:.9rem;letter-spacing:.02em}
+.unit-no.sm{width:32px;height:32px;border-radius:10px;font-size:.78rem}
+.unit-tile.done .unit-no{background:var(--good);color:#fff}
+.unit-tile.empty{background:#f8fafb;box-shadow:none}
+.unit-tile.empty .unit-no{background:#e5ecef;color:var(--muted)}
+.unit-foot{margin-top:auto;display:grid;gap:.4rem}
+
+/* ---------- unit detail ---------- */
+.back{display:inline-flex;align-items:center;gap:.4rem;border:0;background:none;color:inherit;font-weight:700;font-size:.86rem;cursor:pointer;padding:.3rem .1rem;opacity:.85}
+.back:hover{opacity:1}
+.unit-hero{border-radius:24px;padding:clamp(1.3rem,3vw,2.2rem);color:#fff;background:linear-gradient(125deg,#0c2a3a,#14504e);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.unit-hero::after{content:attr(data-no);position:absolute;right:1.2rem;bottom:-2.6rem;font-size:11rem;font-weight:800;line-height:1;color:rgba(143,224,198,.09);letter-spacing:-.06em;pointer-events:none}
+.unit-hero h1{margin:.2rem 0 .9rem;max-width:22ch}
+.unit-hero .chip{background:rgba(255,255,255,.1);color:#e1eff2}
+.unit-hero .back{color:#cfe3e8;margin-bottom:.9rem}
+.unit-progress{display:flex;align-items:center;gap:.9rem;margin-top:1.3rem;max-width:480px}
+.unit-progress .bar{background:rgba(255,255,255,.14)}
+.unit-progress .bar>span{background:#8fe0c6}
+.unit-progress span{font-size:.82rem;color:#cfe3e8;white-space:nowrap;font-weight:600}
+.mat-list{display:grid;gap:.8rem;position:relative}
+.mat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;box-shadow:var(--shadow-sm);transition:border-color .3s,box-shadow .3s}
+.mat.focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(240,164,58,.18)}
+.mat.done{background:#fbfdfc}
+.mat-step{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-2);font-weight:800;font-size:.85rem;color:var(--muted);background:#fff}
+.mat.done .mat-step{border-color:var(--good);background:var(--good);color:#fff}
+.mat-meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.35rem}
+.mat h3{font-size:1.04rem}
+.desc{margin-top:.35rem;font-size:.88rem;white-space:pre-line}
+.desc.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{border:0;background:none;color:var(--brand);font-weight:700;font-size:.82rem;cursor:pointer;padding:.2rem 0}
+.mat-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.pulse{animation:pulse 1.6s ease-out 3}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(13,107,88,.5)}100%{box-shadow:0 0 0 14px rgba(13,107,88,0)}}
+.pager{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.pager .btn{flex:1 1 220px;justify-content:space-between;height:auto;padding:.85rem 1rem;text-align:left}
+.pager .btn small{display:block;font-weight:600}
+.pager .btn .lbl{display:grid;min-width:0}
+.pager .btn .lbl strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- quiz cards ---------- */
+.quiz-card{display:flex;flex-direction:column;gap:.55rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.15rem;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.quiz-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--accent),#f6c779)}
+.quiz-card.done::before{background:linear-gradient(90deg,var(--good),#7dc9a0)}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.quiz-card p{font-size:.85rem}
+.quiz-card .btn{margin-top:auto}
+.quiz-score{display:flex;align-items:center;gap:.8rem;margin-top:auto}
+.quiz-score strong{display:block}
+.rules{margin:.2rem 0 0;padding-left:1.1rem;color:var(--ink-2);display:grid;gap:.35rem;font-size:.92rem}
+
+/* ---------- quiz player ---------- */
+.player{max-width:820px;margin:0 auto}
+.player-top{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.player-title{flex:1;min-width:0}
+.player-title strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-meter{height:6px;border-radius:99px;background:#e2e9ec;overflow:hidden;margin-bottom:1rem}
+.player-meter>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#3bb08f);transition:width .4s}
+.dots{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.dot{min-width:36px;height:36px;padding:0 .5rem;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.3rem;color:var(--ink-2);transition:.15s}
+.dot.answered{background:var(--brand-soft);border-color:#a9d5c6;color:var(--brand-ink)}
+.dot.current{border-color:var(--brand);box-shadow:0 0 0 3px rgba(13,107,88,.18);color:var(--brand)}
+.dot.review{margin-left:auto}
+.q-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(1.2rem,3.5vw,2.2rem);box-shadow:var(--shadow);animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.q-no{font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+.q-text{font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.4;margin:.6rem 0 1.4rem;outline:none;white-space:pre-line}
+.options{display:grid;gap:.65rem}
+.opt{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;padding:.95rem 1rem;border:1.5px solid var(--line-2);border-radius:14px;background:#fff;cursor:pointer;font-weight:550;font-size:.98rem;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:#8fc9b6;background:#f7fbf9}
+.opt:active{transform:scale(.995)}
+.opt-key{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:#edf2f4;font-weight:800;color:var(--ink-2);transition:.15s}
+.opt.chosen{border-color:var(--brand);background:var(--brand-soft)}
+.opt.chosen .opt-key{background:var(--brand);color:#fff}
+.q-nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.6rem;flex-wrap:wrap}
+.kbd-hint{text-align:center;margin-top:1rem;font-size:.78rem}
+kbd{font:inherit;font-weight:700;font-size:.72rem;padding:.05rem .35rem;border-radius:5px;border:1px solid var(--line-2);background:#fff}
+.review-grid{display:grid;gap:.5rem;margin-top:1.2rem}
+.review-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8rem;align-items:center;text-align:left;padding:.7rem .85rem;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.review-item:hover{border-color:var(--brand)}
+.review-item.missing{border-color:#f0c9a0;background:var(--accent-soft)}
+.review-no{width:28px;height:28px;border-radius:8px;background:#edf2f4;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.review-q{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.review-a{font-weight:800;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--brand);color:#fff}
+.review-item.missing .review-a{background:transparent;color:var(--accent-ink)}
+.result{max-width:560px;margin:1rem auto;text-align:center;display:grid;justify-items:center;gap:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(1.6rem,4vw,2.8rem);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.result h1{font-size:1.45rem}
+.result .row{justify-content:center}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+
+/* ---------- results list ---------- */
+.result-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(90px,1fr) auto;gap:1rem;align-items:center;padding:.95rem 1.2rem;border-bottom:1px solid var(--line)}
+.result-row:last-child{border-bottom:0}
+.result-row strong{display:block}
+.rr-score{text-align:right;min-width:64px}
+.rr-score strong{font-size:1.1rem}
+
+/* ---------- admin ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.toolbar .grow{flex:1}
+.toolbar select{width:auto;min-width:200px}
+.search-box{position:relative;flex:1 1 240px;max-width:340px}
+.search-box .ic{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-box input{padding-left:2.4rem!important}
+.seg{display:inline-flex;background:#e6edf0;border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:.45rem .8rem;border-radius:9px;font-weight:700;font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.seg button .count{background:transparent;padding:0;min-width:auto;height:auto;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem}
+.filter{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line-2);background:#fff;border-radius:99px;padding:.42rem .5rem .42rem .85rem;font-weight:700;font-size:.82rem;cursor:pointer;color:var(--ink-2)}
+.filter[aria-pressed=true]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.filter[aria-pressed=true] .count{background:rgba(255,255,255,.16);color:#fff}
+.group+.group{margin-top:1.4rem}
+.group-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.65rem}
+.group-head h3{flex:1;min-width:0}
+.list-row{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+.lr-main{flex:1;min-width:0}
+.lr-main strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.type-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.type-ic.PowerPoint{background:var(--accent-soft);color:var(--accent-ink)}
+.type-ic.Nota{background:var(--brand-soft);color:var(--brand)}
+.type-ic.Pautan{background:var(--sky-soft);color:var(--sky-ink)}
+.switch{display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--ink-2);flex:none;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:42px;height:24px;border-radius:99px;background:#cbd7dc;position:relative;transition:.2s;flex:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+.track{background:var(--good)}
+.switch input:checked+.track::after{transform:translateX(18px)}
+.switch input:focus-visible+.track{outline:3px solid var(--accent);outline-offset:2px}
+.switch input:disabled+.track{opacity:.55}
+.sw-text{min-width:76px}
+.aq-card{display:flex;flex-direction:column;gap:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;box-shadow:var(--shadow-sm)}
+.aq-stats{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line)}
+.aq-stats strong{display:block;font-size:1.15rem}
+.aq-stats small{display:block}
+
+/* table */
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;background:#f8fafb;white-space:nowrap;position:sticky;top:0}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+th button:focus-visible{outline:3px solid var(--accent)}
+th .arrow{opacity:.35;font-size:.8rem}
+th[aria-sort] .arrow{opacity:1;color:var(--brand)}
+tbody tr:last-child td{border-bottom:0}
+tr.clickable{cursor:pointer;transition:background .15s}
+tr.clickable:hover,tr.clickable:focus-visible{background:#f4f9f7;outline:none}
+.who{display:flex;align-items:center;gap:.65rem;min-width:200px}
+.who strong{display:block;line-height:1.25}
+.who small{display:block}
+.prog{display:flex;align-items:center;gap:.6rem;min-width:140px}
+.prog .bar{height:6px}
+.prog small{white-space:nowrap;font-weight:700}
+.dot-status{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.4rem;background:var(--good)}
+.dot-status.quiet{background:var(--accent)}.dot-status.never{background:#b6c4ca}
+.nowrap{white-space:nowrap}
+
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;align-items:end;height:190px;padding:.4rem 0 0;border-bottom:1px solid var(--line);position:relative}
+.chart .grid-line{position:absolute;left:0;right:0;border-top:1px dashed #e3eaed;pointer-events:none}
+.chart .grid-label{position:absolute;right:0;transform:translateY(-110%);font-size:.7rem;color:var(--muted)}
+.col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;outline:none;cursor:default}
+.col .bar-v{width:min(70%,26px);background:var(--brand);border-radius:4px 4px 0 0;transition:height .8s cubic-bezier(.2,.8,.2,1);min-height:0}
+.col.today .bar-v{background:#3bb08f}
+.col:hover .bar-v,.col:focus .bar-v{background:var(--brand-600)}
+.col .tip{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translate(-50%,-4px);background:var(--navy);color:#fff;font-size:.75rem;font-weight:700;padding:.35rem .55rem;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+.col:hover .tip,.col:focus .tip{opacity:1}
+.x-axis{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;margin-top:.4rem;font-size:.68rem;color:var(--muted);text-align:center}
+.x-axis span:nth-child(even){visibility:hidden}
+.chart-note{font-size:.76rem;margin-top:.7rem}
+
+/* feed & attention */
+.feed{display:grid}
+.feed-item{display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.feed-item:last-child{border-bottom:0}
+.feed-item .txt{flex:1;min-width:0;font-size:.87rem;line-height:1.45}
+.feed-item .txt strong{font-weight:700}
+.feed-item .txt span{color:var(--muted)}
+.feed-item time{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.feed-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.feed-ic.LOGIN{background:var(--sky-soft);color:var(--sky-ink)}
+.feed-ic.OPEN{background:var(--accent-soft);color:var(--accent-ink)}
+.feed-ic.COMPLETE{background:var(--good-soft);color:var(--good)}
+.attn{display:grid;gap:.6rem}
+.attn-item{display:flex;align-items:center;gap:.8rem;padding:.8rem;border-radius:13px;border:1px solid var(--line);background:#fbfcfd;text-align:left;cursor:pointer;width:100%;transition:.2s}
+.attn-item:hover{border-color:var(--brand);background:#fff}
+.attn-item strong{display:block;font-size:1.2rem;line-height:1.1}
+.attn-item span{font-size:.82rem;color:var(--muted);font-weight:600}
+.attn-item>div{flex:1}
+.attn-item .feed-ic{width:38px;height:38px}
+.attn-item .ic:last-child{color:var(--muted)}
+.cov{display:grid;gap:.15rem}
+.cov-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.7rem;align-items:center;padding:.45rem .3rem;border-radius:10px;border:0;background:none;text-align:left;cursor:pointer;width:100%;font-size:.86rem}
+.cov-row:hover{background:#f3f7f8}
+.cov-row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+
+/* radio cards / dropzone / builder */
+.radio-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.rc{position:relative;cursor:pointer}
+.rc input{position:absolute;opacity:0}
+.rc-body{display:grid;gap:.2rem;justify-items:start;padding:.8rem;border:1.5px solid var(--line-2);border-radius:13px;background:#fff;transition:.15s;height:100%}
+.rc-body strong{font-size:.86rem}
+.rc-body small{font-weight:500;font-size:.74rem}
+.rc input:checked+.rc-body{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.rc input:focus-visible+.rc-body{outline:3px solid var(--accent)}
+.dropzone{display:grid;justify-items:center;gap:.35rem;text-align:center;padding:1.6rem 1rem;border:2px dashed var(--line-2);border-radius:15px;background:#f8fbfa;cursor:pointer;transition:.2s;font-weight:500}
+.dropzone:hover,.dropzone.over{border-color:var(--brand);background:var(--brand-soft)}
+.dropzone .ic-tile{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#fff;color:var(--brand);box-shadow:var(--shadow-sm)}
+.dropzone input{position:absolute;opacity:0;width:1px;height:1px}
+.file-chip{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:13px;border:1px solid var(--line);background:#fff}
+.file-chip>div{flex:1;min-width:0}
+.file-chip strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qb-list{display:grid;gap:.9rem}
+.qb-q{border:1px solid var(--line);border-radius:16px;padding:1rem;margin:0;display:grid;gap:.8rem;background:#fbfcfd;min-width:0}
+.qb-head{display:flex;justify-content:space-between;align-items:center}
+.qb-no{font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.qb-opts{display:grid;gap:.5rem}
+.qb-opt{display:flex;gap:.5rem;align-items:center}
+.qb-correct{position:relative;cursor:pointer;flex:none}
+.qb-correct input{position:absolute;opacity:0;width:1px;height:1px}
+.qb-correct span{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;border:1.5px solid var(--line-2);background:#fff;font-weight:800;color:var(--ink-2);transition:.15s}
+.qb-correct input:checked+span{background:var(--good);border-color:var(--good);color:#fff}
+.qb-correct input:focus-visible+span{outline:3px solid var(--accent)}
+.qb-q .hint{font-size:.76rem}
+.qb-q.invalid{border-color:var(--danger);background:#fff8f6}
+.paste-sum{display:flex;flex-wrap:wrap;gap:.45rem}
+.preview{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.preview td,.preview th{padding:.5rem .7rem;font-size:.82rem}
+.unit-prog{display:grid;gap:.6rem}
+.unit-prog>div{display:grid;grid-template-columns:minmax(0,1fr) 110px 46px;gap:.7rem;align-items:center;font-size:.84rem}
+.unit-prog .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- bulk paste, MEQ ---------- */
+.pv-list{display:grid;gap:.6rem}
+.pv{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;background:#fff;display:grid;gap:.45rem;font-size:.88rem}
+.pv.bad{border-color:var(--danger);background:#fff8f6}
+.pv-head{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.pv-text{white-space:pre-line;font-weight:600}
+.pv-opts{display:grid;gap:.2rem;margin:0;padding:0;list-style:none}
+.pv-opts li{display:flex;gap:.5rem}
+.pv-opts li.ok{color:var(--good);font-weight:700}
+.pv-part{padding:.55rem .7rem;border-radius:11px;background:#f8fafb;display:grid;gap:.35rem}
+.pv-ans{color:var(--good);font-size:.84rem;white-space:pre-line;margin:0}
+.pv-msg{color:var(--danger);font-weight:700;font-size:.82rem}
+.pv-warn{color:var(--warn);font-weight:700;font-size:.82rem}
+.guide{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:#fbfcfd}
+.guide summary{cursor:pointer;font-weight:700}
+.guide pre{white-space:pre-wrap;font-size:.8rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7rem;overflow:auto;margin:.6rem 0 0}
+.meq-part{display:grid;gap:.5rem;margin-top:1.1rem}
+.meq-part textarea{min-height:120px}
+.meq-q{display:flex;gap:.5rem;align-items:flex-start;flex-wrap:wrap;font-weight:650;white-space:pre-line}
+.ans-student{white-space:pre-line;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;margin:.2rem 0 0}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(6,22,31,.5);backdrop-filter:blur(3px)}
+.modal-card{width:min(92vw,520px);background:#fff;border-radius:22px;padding:1.5rem;box-shadow:var(--shadow-lg);display:grid;gap:1rem;animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+.modal-card.wide{width:min(94vw,680px)}
+.modal-card h3{font-size:1.2rem}
+.modal-body{display:grid;gap:.8rem;color:var(--ink-2)}
+.modal-actions{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+#sheet{margin:0 0 0 auto;height:100vh;height:100dvh;width:min(100vw,560px)}
+#sheet.wide{width:min(100vw,780px)}
+.sheet-panel{height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:slide .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;gap:1rem;align-items:flex-start;padding:1.3rem 1.5rem 1rem;border-bottom:1px solid var(--line)}
+.sheet-head>div{flex:1;min-width:0}
+.sheet-head p{font-size:.86rem;margin-top:.2rem}
+.sheet-body{flex:1;overflow:auto;padding:1.3rem 1.5rem 1.5rem}
+.sheet-body>.stack{display:grid;gap:1.1rem}
+
+/* toasts */
+#toasts{position:fixed;right:1.2rem;bottom:1.2rem;display:grid;gap:.5rem;z-index:1000;max-width:min(420px,calc(100vw - 2rem))}
+.toast{display:flex;gap:.6rem;align-items:flex-start;background:var(--navy);color:#fff;padding:.8rem 1rem;border-radius:14px;box-shadow:var(--shadow-lg);font-weight:600;font-size:.9rem;animation:pop .25s both}
+.toast .ic{color:#8fe0c6;margin-top:1px}
+.toast.error{background:#5c1d12}
+.toast.error .ic{color:#ffb4a3}
+.toast.out{opacity:0;transform:translateY(8px);transition:.3s}
+
+/* responsive */
+@media (max-width:1020px){.two,.two.even{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .login{grid-template-columns:1fr}
+  .login-art{padding:1.5rem 1.4rem 1.8rem;gap:1.4rem}
+  .login-art h1{font-size:clamp(2.2rem,9vw,3.4rem)}
+  .ecg,.features{display:none}
+  .login-side{padding:1.6rem 1.2rem 2.4rem;place-items:start center}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;z-index:40;top:auto;bottom:0;left:0;right:0;height:auto;padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom));flex-direction:row;border-top:1px solid rgba(255,255,255,.08);overflow:visible}
+  .sidebar .brand,.side-foot,.nav-label{display:none}
+  .nav{display:flex;width:100%;gap:0}
+  .nav button{flex:1;flex-direction:column;gap:.15rem;padding:.45rem .2rem;font-size:.62rem;text-align:center;border-radius:10px;min-width:0}
+  .nav button>span:not(.ic):not(.badge){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .nav button[aria-current=page]::before{display:none}
+  .nav .badge{position:absolute;top:2px;right:calc(50% - 22px);margin:0;font-size:.6rem;padding:0 .3rem;min-width:1rem}
+  .topbar .mobile-only{display:inline-grid}
+  .topbar{padding:.7rem 1rem}
+  .content{padding:1rem 1rem 6rem}
+  .hero{flex-direction:column;align-items:flex-start;gap:1.4rem}
+  .hero-ring{align-self:center}
+  .hero .ring{transform:scale(.9)}
+  .result-row{grid-template-columns:minmax(0,1fr) auto}
+  .rr-bar{display:none}
+  .radio-cards{grid-template-columns:1fr}
+  .toolbar select{min-width:0;flex:1}
+  .search-box{max-width:none}
+  #toasts{bottom:5.2rem;left:1rem;right:1rem}
+  .unit-hero::after{font-size:7rem;bottom:-1.6rem}
+  .dot.review{margin-left:0}
+  .stats{grid-template-columns:1fr 1fr;gap:.7rem}
+  .stat{flex-direction:column;align-items:flex-start;gap:.5rem;padding:.9rem}
+  .stat .ic-tile{width:36px;height:36px;border-radius:11px}
+  .stat strong{font-size:1.3rem}
+}
+/* ---------- PWA: rangkaian, pasang, panduan iPhone ---------- */
+#net{position:fixed;top:0;left:0;right:0;z-index:2000;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:calc(.5rem + env(safe-area-inset-top)) 1rem .5rem;background:#5c1d12;color:#fff;font-weight:700;font-size:.84rem;text-align:center;box-shadow:var(--shadow)}
+#net .ic{color:#ffb4a3}
+body.offline .topbar{top:2.3rem}
+.install-box{margin-top:1rem;display:grid;gap:.6rem}
+.ios-guide{position:relative;border:1px solid #b8d7cd;background:var(--brand-soft);color:var(--brand-ink);border-radius:14px;padding:.85rem .95rem .85rem;font-size:.85rem;font-weight:600}
+.ios-guide strong{display:block;margin-bottom:.35rem;font-size:.9rem}
+.ios-guide ol{margin:0;padding-left:1.15rem;display:grid;gap:.25rem}
+.ios-guide .share{display:inline-grid;place-items:center;vertical-align:-4px;width:20px;height:20px;border-radius:5px;background:#fff;color:#1d6fe0}
+.ios-guide .x{position:absolute;top:.35rem;right:.35rem;border:0;background:none;color:inherit;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.resume-note{display:flex;align-items:center;gap:.6rem;padding:.8rem .9rem;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.resume-note::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--brand);animation:spin .7s linear infinite;flex:none}
+@media (display-mode:standalone){
+  .topbar{padding-top:calc(.9rem + env(safe-area-inset-top))}
+  .login-art{padding-top:calc(1.5rem + env(safe-area-inset-top))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section class="login" id="login">
+  <div class="login-art">
+    <span class="orb a"></span><span class="orb b"></span>
+    <div class="brand"><span class="logo">G</span>GCSF 2013</div>
+    <div>
+      <h1>Human <em>Structure</em> &amp; Function</h1>
+      <p>Portal ulang kaji kendiri — bahan kuliah mengikut unit, latihan, ujian dalam talian dan kemajuan anda di satu tempat.</p>
+      <svg class="ecg" viewBox="0 0 560 70" aria-hidden="true"><path d="M0 40 H120 l12 -6 l10 6 H200 l10 -30 l12 56 l12 -40 l8 14 H330 l14 -8 l14 8 H420 l10 -30 l12 56 l12 -40 l8 14 H560"/></svg>
+    </div>
+    <div class="features" id="features"></div>
+  </div>
+  <div class="login-side">
+    <div class="login-card">
+      <h2>Selamat kembali 👋</h2>
+      <p id="login-sub"></p>
+      <div class="role-switch" id="role-switch" role="group" aria-label="Jenis log masuk"></div>
+      <form id="login-form" class="form" novalidate>
+        <label class="field"><span id="lbl-id"></span>
+          <span class="input-wrap" id="wrap-id"><input name="id" autocomplete="username" maxlength="40" required autocapitalize="characters" spellcheck="false"></span>
+        </label>
+        <label class="field"><span id="lbl-pw"></span>
+          <span class="input-wrap" id="wrap-pw"><input name="password" type="password" autocomplete="current-password" maxlength="128" required></span>
+          <span class="caps" id="caps" hidden>Caps Lock sedang aktif</span>
+        </label>
+        <div id="login-error" class="alert" role="alert"></div>
+        <button type="submit" class="btn primary block">Log masuk</button>
+      </form>
+      <div class="install-box" id="install-box" hidden></div>
+      <p class="login-help" id="login-help"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="layout" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">G</span><div>GCSF 2013<small>HUMAN STRUCTURE &amp; FUNCTION</small></div></div>
+    <nav class="nav" id="nav" aria-label="Navigasi portal"></nav>
+    <div class="side-foot">
+      <div class="me"><span class="avatar" id="me-avatar"></span><div><strong id="me-name"></strong><small id="me-id"></small></div></div>
+      <button type="button" class="btn sm" id="logout-side"></button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar" id="topbar">
+      <div><h2 id="page-title"></h2><small id="page-sub"></small></div>
+      <span class="spacer"></span>
+      <span class="avatar sm soft mobile-only" id="top-avatar"></span>
+      <button type="button" class="icon-btn mobile-only" id="logout-top" aria-label="Log keluar" title="Log keluar"></button>
+    </header>
+    <main class="content"><div id="view" class="view"></div></main>
+  </div>
+</div>
+
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<dialog id="sheet"></dialog>
+<div id="toasts" aria-live="polite"></div>
+<div id="net" role="status" hidden></div>
+
+<!-- config.js hanya wujud pada GitHub Pages; dalam Apps Script fail ini tiada dan diabaikan. -->
+<script src="config.js"></script>
+<script>
+'use strict';
+/* ================= core helpers ================= */
+const $ = id => document.getElementById(id);
+const S = {token:'', data:null, section:'home', params:{}, screen:0, quiz:null, role:'student',
+  ui:{mat:{unit:'all', status:'all'}, mon:{q:'', filter:'all', sort:'name', dir:1}, stu:{q:''}, prac:{q:''}}};
+const TZ = 'Asia/Kuala_Lumpur';
+const fmt = new Intl.DateTimeFormat('ms-MY',{dateStyle:'medium',timeStyle:'short',timeZone:TZ});
+const fmtShort = new Intl.DateTimeFormat('ms-MY',{day:'numeric',month:'short',timeZone:TZ});
+const fmtLong = new Intl.DateTimeFormat('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:TZ});
+const dayKey = v => new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(v));
+const fmtDate = v => v ? fmt.format(new Date(v)) : '—';
+const isActive = r => r.active === true || String(r.active).toLowerCase() === 'true';
+const pct = a => a.total ? Math.round(100 * a.score / a.total) : 0;
+const mean = arr => arr.length ? arr.reduce((x,y) => x + y, 0) / arr.length : null;
+const reqId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
+const gradeOf = p => p >= 80 ? 'good' : p >= 50 ? 'mid' : 'low';
+const isPending = a => a.status === 'pending';
+const scored = list => list.filter(a => Number(a.total) > 0 && !isPending(a));
+const qCountText = x => x.count + ' soalan' + (x.meq ? ' (' + x.meq + ' MEQ)' : '');
+const qAnswered = (Q, i) => { const a = Q.answers[i]; return Q.quiz.questions[i].type === 'meq' ? a.some(x => x.trim()) : a !== null; };
+const MATRIC_RE = /^DPMT \d+\/\d{4}\(\d+\)-\d+$/;
+const normMatric = v => String(v || '').trim().replace(/\s+/g, ' ').toUpperCase().replace(/^DPMT\s*(?=\d)/, 'DPMT ');
+const LETTERS = ['A','B','C','D'];
+
+const ICONS = {
+  home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  book:'M4 19.5V5a2 2 0 0 1 2-2h14v14H6.5A2.5 2.5 0 0 0 4 19.5Zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h5',
+  quiz:'M9 3h6v3H9zM7 4.5H5v16.5h14V4.5h-2M8.5 13l2.5 2.5 4.5-4.5',
+  trophy:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',
+  chart:'M3 3v18h18M7 16v-4M11 16V8M15 16v-6M19 16V5',
+  layers:'M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 17.5l10 5 10-5',
+  users:'M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20M9 10.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-1.5a4 4 0 0 0-3-3.87M16 2.6a4 4 0 0 1 0 7.8',
+  pulse:'M3 12h4l3-8 4 16 3-8h4',
+  logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+  upload:'M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3',
+  link:'M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1',
+  check:'M5 12.5l4.5 4.5L19 7.5',
+  x:'M6 6l12 12M18 6 6 18',
+  search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M20.5 20.5 16 16',
+  plus:'M12 5v14M5 12h14',
+  copy:'M9 9h11v11H9zM5 15H4V4h11v1',
+  refresh:'M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4',
+  arrow:'M5 12h14M13 6l6 6-6 6',
+  back:'M19 12H5M11 18l-6-6 6-6',
+  file:'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h4',
+  key:'M14.5 13.5a5 5 0 1 0-4-4L3 17v4h4v-2h2v-2h2z',
+  eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+  eyeOff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.7M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',
+  user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  external:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+  flag:'M5 21V4h12l-2 4 2 4H5',
+  alert:'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
+  moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8',
+  chevron:'M9 6l6 6-6 6',
+  sparkle:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+  trash:'M4 7h16M10 11v6M14 11v6M5 7l1 13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-13M9 7V4h6v3'
+};
+function icon(name, size = 18) {
+  const s = document.createElement('span');
+  s.className = 'ic'; s.setAttribute('aria-hidden','true');
+  s.innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+ICONS[name]+'"/></svg>';
+  return s;
+}
+function h(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v === null || v === undefined) continue;
+    if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
+    else if (k === 'class') n.className = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...kids.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false).map(c => typeof c === 'number' ? String(c) : c));
+  return n;
+}
+function btn(label, ic, onclick, kind = 'ghost', extra = {}) {
+  return h('button', {type:'button', class:'btn ' + kind, onclick, ...extra}, ic ? icon(ic) : null, h('span', {}, label));
+}
+function bar(p, cls = '') {
+  const b = h('div', {class:'bar ' + cls}, h('span', {style:'width:0%'}));
+  requestAnimationFrame(() => requestAnimationFrame(() => { b.firstChild.style.width = Math.max(0, Math.min(100, p)) + '%'; }));
+  return b;
+}
+function ring(p, size, sw, ...inner) {
+  const r = (size - sw) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, p)) / 100), m = size / 2;
+  const w = h('div', {class:'ring', style:'width:'+size+'px;height:'+size+'px'});
+  w.innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><circle cx="'+m+'" cy="'+m+'" r="'+r+'" fill="none" stroke="var(--ring-track)" stroke-width="'+sw+'"/><circle class="ring-val" cx="'+m+'" cy="'+m+'" r="'+r+'" fill="none" stroke="var(--ring-fill)" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+c+'" transform="rotate(-90 '+m+' '+m+')"/></svg>';
+  w.append(h('div', {class:'ring-in'}, inner));
+  requestAnimationFrame(() => requestAnimationFrame(() => { w.querySelector('.ring-val').style.strokeDashoffset = off; }));
+  return w;
+}
+function ago(v) {
+  if (!v) return 'Tiada rekod';
+  const s = (Date.now() - new Date(v)) / 1000;
+  if (s < 60) return 'Baru sahaja';
+  if (s < 3600) return Math.floor(s / 60) + ' min lalu';
+  if (s < 86400) return Math.floor(s / 3600) + ' jam lalu';
+  const d = Math.floor(s / 86400);
+  if (d === 1) return 'Semalam';
+  if (d < 30) return d + ' hari lalu';
+  return fmtShort.format(new Date(v));
+}
+function initials(name) { return String(name || '?').trim().charAt(0).toUpperCase(); }
+function firstName(name) {
+  const w = String(name || '').trim().split(/\s+/);
+  const prefix = /^(mohd|mohamad|mohammad|muhammad|muhamad|md|nur|nurul|siti|ahmad|abdul|wan|nik|ain)$/i;
+  return (prefix.test(w[0]) && w[1] ? w[0] + ' ' + w[1] : w[0]) || name;
+}
+function pageHead(title, text, ...actions) {
+  return h('header', {class:'page-head'}, h('div', {}, h('h1', {}, title), text ? h('p', {}, text) : null), actions.length ? h('div', {class:'row'}, actions) : null);
+}
+function block(title, count, content, ...extra) {
+  return h('section', {}, h('div', {class:'block-head'}, h('h2', {}, title), count !== null && count !== undefined ? h('span', {class:'count'}, count) : null, h('span', {class:'grow'}), extra), content);
+}
+function empty(ic, title, text, action) {
+  return h('div', {class:'empty'}, h('div', {class:'ic-tile'}, icon(ic, 24)), h('h3', {}, title), text ? h('p', {}, text) : null, action || null);
+}
+function stats(items) {
+  return h('div', {class:'stats'}, items.map(([label, value, ic, sub]) =>
+    h('article', {class:'stat'}, h('div', {class:'ic-tile'}, icon(ic, 20)), h('div', {}, h('strong', {}, value), h('span', {}, label), sub ? h('em', {}, sub) : null))));
+}
+function panel(title, content, ...extra) {
+  return h('section', {class:'panel'}, title ? h('div', {class:'panel-head'}, h('h2', {}, title), h('span', {class:'grow'}), extra) : null, content);
+}
+
+/* ================= feedback: toasts, modal, sheet ================= */
+function toast(msg, kind = 'ok') {
+  const t = h('div', {class:'toast ' + kind, role: kind === 'error' ? 'alert' : 'status'}, icon(kind === 'error' ? 'alert' : 'check'), h('span', {}, msg));
+  $('toasts').append(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 320); }, kind === 'error' ? 6500 : 3800);
+}
+function modal({title, body, actions = [{label:'Tutup', value:null, kind:'primary'}], wide = false}) {
+  const d = $('modal');
+  return new Promise(resolve => {
+    let settled = false;
+    const done = v => { if (settled) return; settled = true; if (d.open) d.close(); resolve(v); };
+    d.replaceChildren(h('div', {class:'modal-card' + (wide ? ' wide' : '')},
+      h('h3', {id:'modal-title'}, title),
+      body ? h('div', {class:'modal-body'}, body) : null,
+      h('div', {class:'modal-actions'}, actions.map(a => h('button', {type:'button', class:'btn ' + (a.kind || 'ghost'), onclick:() => done(a.value)}, a.label)))));
+    d.oncancel = e => { e.preventDefault(); done(actions[0] ? actions[0].value : null); };
+    d.showModal();
+    const main = d.querySelector('.modal-actions .btn:last-child');
+    if (main) main.focus();
+  });
+}
+function confirmBox(title, text, ok = 'Teruskan', danger = false) {
+  return modal({title, body:h('p', {}, text), actions:[{label:'Batal', value:false}, {label:ok, value:true, kind: danger ? 'danger' : 'primary'}]}).then(Boolean);
+}
+function openSheet(title, sub, content, wide = false) {
+  const d = $('sheet');
+  if (d.open) d.close();
+  d.className = wide ? 'wide' : '';
+  delete d.dataset.dirty;
+  d.replaceChildren(h('div', {class:'sheet-panel'},
+    h('header', {class:'sheet-head'}, h('div', {}, h('h2', {}, title), sub ? h('p', {}, sub) : null),
+      h('button', {type:'button', class:'icon-btn', 'aria-label':'Tutup', onclick:requestCloseSheet}, icon('x'))),
+    h('div', {class:'sheet-body'}, content)));
+  d.addEventListener('input', () => { d.dataset.dirty = '1'; }, {once:true});
+  d.showModal();
+  const first = d.querySelector('.sheet-body input:not([type=hidden]):not([disabled]),.sheet-body textarea,.sheet-body select');
+  if (first && first.type !== 'radio') first.focus();
+}
+function closeSheet() { const d = $('sheet'); delete d.dataset.dirty; if (d.open) d.close(); }
+async function requestCloseSheet() {
+  const d = $('sheet');
+  if (d.dataset.dirty === '1' && !(await confirmBox('Tutup tanpa menyimpan?', 'Maklumat yang telah diisi dalam borang ini akan hilang.', 'Tutup borang', true))) return;
+  closeSheet();
+}
+$('sheet').addEventListener('cancel', e => { e.preventDefault(); requestCloseSheet(); });
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) requestCloseSheet(); });
+
+async function copyText(text, control) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const holder = (control && control.closest('dialog')) || document.body;
+    const ta = h('textarea', {style:'position:fixed;left:-9999px;top:0', readonly:true});
+    ta.value = text; holder.append(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    ta.remove();
+  }
+  toast(ok ? 'Disalin. Tampal terus ke Google Sheet atau dokumen.' : 'Penyalinan disekat pelayar. Pilih teks dan salin secara manual.', ok ? 'ok' : 'error');
+}
+
+/* ================= server ================= */
+/* Dwi-mod: dalam Apps Script (/exec) guna google.script.run; dalam PWA (GitHub Pages) guna fetch ke doPost. */
+const IS_GAS = !!(window.google && google.script && google.script.run);
+const API_URL = String((window.GCSF_CONFIG && window.GCSF_CONFIG.apiUrl) || '').trim();
+const OFFLINE_MSG = 'Tiada sambungan internet. Semak sambungan anda dan cuba lagi.';
+function rpc(action, input) {
+  if (IS_GAS) {
+    return new Promise((resolve, reject) => {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).api(action, S.token, input || {});
+    });
+  }
+  return callApi(action, input);
+}
+async function callApi(action, input) {
+  if (!/^https?:\/\/[^\s]+\/exec$/.test(API_URL) || /TAMPAL/i.test(API_URL)) {
+    throw new Error('Portal belum disambungkan ke pelayan. Pentadbir perlu menampal pautan /exec dalam fail config.js.');
+  }
+  if (!navigator.onLine) throw new Error(OFFLINE_MSG);
+  let res;
+  try {
+    res = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, redirect:'follow', cache:'no-store',
+      body:JSON.stringify({action, token:S.token, input:input || {}})});
+  } catch (e) {
+    throw new Error(navigator.onLine ? 'Pelayan tidak dapat dihubungi. Cuba lagi sebentar.' : OFFLINE_MSG);
+  }
+  let body = null;
+  try { body = await res.json(); } catch (e) { body = null; }
+  if (!body || typeof body.ok !== 'boolean') throw new Error('Jawapan pelayan tidak sah. Pastikan Web app Apps Script ditetapkan kepada "Anyone" dan versi terkini telah di-deploy.');
+  if (!body.ok) throw new Error(body.error || 'Tindakan gagal. Cuba lagi.');
+  return body.data;
+}
+
+/* Sesi kekal (PWA sahaja): token disimpan pada peranti ini sehingga log keluar atau tamat (2 jam). */
+const SESSION_KEY = 'gcsf2013.session';
+const SESSION_MS = 2 * 60 * 60 * 1000;
+function store() { try { return IS_GAS ? null : window.localStorage; } catch (e) { return null; } }
+function saveSession() {
+  const s = store(); if (!s || !S.token) return;
+  try { s.setItem(SESSION_KEY, JSON.stringify({token:S.token, role:S.role, at:Date.now()})); } catch (e) { /* storan penuh/disekat */ }
+}
+function loadSession() {
+  const s = store(); if (!s) return null;
+  try {
+    const v = JSON.parse(s.getItem(SESSION_KEY) || 'null');
+    if (v && /^[a-f0-9]{64}$/.test(v.token) && ROLES[v.role] && Date.now() - v.at < SESSION_MS) return v;
+  } catch (e) { /* abaikan */ }
+  clearSession();
+  return null;
+}
+function clearSession() { const s = store(); if (s) { try { s.removeItem(SESSION_KEY); } catch (e) { /* abaikan */ } } }
+async function work(control, fn) {
+  if (control) { if (control.disabled) return; control.disabled = true; control.classList.add('busy'); }
+  try { return await fn(); }
+  catch (error) {
+    const message = String((error && error.message) || 'Tindakan gagal. Cuba lagi.').replace(/^(Exception|Error):\s*/, '');
+    if (/Sesi tamat/.test(message)) showLogin(message);
+    else if (!S.data) $('login-error').replaceChildren(icon('alert'), h('span', {}, message));
+    else toast(message, 'error');
+  } finally {
+    if (control) { control.disabled = false; control.classList.remove('busy'); }
+  }
+}
+async function refresh(message) {
+  const screen = S.screen;
+  const data = await rpc('dashboard');
+  if (!S.data) return;
+  S.data = data;
+  buildNav();
+  if (screen === S.screen && !S.quiz) render(S.section, S.params, true);
+  if (message) toast(message);
+}
+
+/* ================= login & shell ================= */
+const FEATURES = [['layers','13 unit pembelajaran'],['file','Slaid & nota kuliah'],['sparkle','Latihan berulang'],['quiz','Ujian auto-markah'],['chart','Jejak kemajuan']];
+$('features').append(...FEATURES.map(([i, t]) => h('span', {class:'feature'}, icon(i, 16), t)));
+$('wrap-id').prepend(icon('user'));
+$('wrap-pw').prepend(icon('lock'));
+const reveal = h('button', {type:'button', class:'reveal', 'aria-label':'Tunjuk kata laluan'}, icon('eye'));
+$('wrap-pw').append(reveal);
+reveal.onclick = () => {
+  const pw = $('login-form').elements.password;
+  const show = pw.type === 'password';
+  pw.type = show ? 'text' : 'password';
+  reveal.replaceChildren(icon(show ? 'eyeOff' : 'eye'));
+  reveal.setAttribute('aria-label', show ? 'Sembunyi kata laluan' : 'Tunjuk kata laluan');
+  pw.focus();
+};
+$('login-form').elements.password.addEventListener('keyup', e => { $('caps').hidden = !(e.getModifierState && e.getModifierState('CapsLock')); });
+$('logout-side').append(icon('logout', 16), h('span', {}, 'Log keluar'));
+$('logout-top').append(icon('logout'));
+
+const ROLES = {
+  student:{label:'Pelajar', ic:'user', sub:'Log masuk dengan no. matriks dan 4 digit akhir no. kad pengenalan.',
+    id:'No. matriks', idPh:'Contoh: DPMT 1/2026(14)-0003', pw:'4 digit akhir no. kad pengenalan', pwPh:'••••', help:'Terlupa maklumat? Hubungi pensyarah anda.'},
+  admin:{label:'Pentadbir', ic:'key', sub:'Log masuk dengan ID dan kata laluan pentadbir.',
+    id:'ID pentadbir', idPh:'ID pentadbir', pw:'Kata laluan', pwPh:'••••••••••', help:'Akaun pentadbir ditetapkan melalui menu Google Sheet.'}
+};
+function setRole(role) {
+  S.role = role;
+  const r = ROLES[role], f = $('login-form');
+  $('role-switch').replaceChildren(...Object.entries(ROLES).map(([k, v]) =>
+    h('button', {type:'button', 'aria-pressed':String(k === role), onclick:() => { setRole(k); f.elements.id.focus(); }}, icon(v.ic, 18), v.label)));
+  $('login-sub').textContent = r.sub;
+  $('lbl-id').textContent = r.id;
+  $('lbl-pw').textContent = r.pw;
+  $('login-help').textContent = r.help;
+  f.elements.id.placeholder = r.idPh;
+  f.elements.password.placeholder = r.pwPh;
+  f.elements.password.inputMode = role === 'student' ? 'numeric' : 'text';
+  f.elements.password.maxLength = role === 'student' ? 4 : 128;
+  f.elements.password.value = '';
+  $('login-error').replaceChildren();
+}
+setRole('student');
+
+$('login-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  $('login-error').replaceChildren();
+  const fail = m => $('login-error').replaceChildren(icon('alert'), h('span', {}, m));
+  const id = form.elements.id.value.trim(), password = form.elements.password.value;
+  if (!id || !password) return fail(S.role === 'student' ? 'Masukkan no. matriks dan 4 digit akhir no. kad pengenalan.' : 'Masukkan ID dan kata laluan pentadbir.');
+  if (S.role === 'student' && !/^\d{4}$/.test(password)) return fail('Kata laluan ialah 4 digit akhir no. kad pengenalan.');
+  work(form.querySelector('[type=submit]'), async () => {
+    const login = await rpc('login', {id, password, role:S.role});
+    S.token = login.token;
+    saveSession();
+    const data = await rpc('dashboard');
+    S.data = data;
+    form.reset();
+    enterApp();
+  });
+});
+
+function enterApp() {
+  const u = S.data.user;
+  $('me-avatar').textContent = initials(u.name);
+  $('top-avatar').textContent = initials(u.name);
+  $('me-name').textContent = u.name;
+  $('me-id').textContent = (u.role === 'admin' ? 'Pentadbir · ' : 'Pelajar · ') + u.id;
+  $('login').hidden = true;
+  $('app').hidden = false;
+  buildNav();
+  render('home');
+}
+function showLogin(message = '') {
+  S.screen++;
+  if (S.quiz) endQuiz();
+  S.token = ''; S.data = null; S.section = 'home'; S.params = {};
+  clearSession(); resuming = false; $('resume-note')?.remove(); $('login-form').hidden = false;
+  if ($('modal').open) $('modal').close();
+  closeSheet();
+  $('app').hidden = true;
+  $('login').hidden = false;
+  setRole(S.role);
+  $('login-form').reset();
+  $('login-error').replaceChildren(...(message ? [icon('alert'), h('span', {}, message)] : []));
+  $('login-form').elements.id.focus();
+}
+async function logout(event) {
+  if (S.quiz && !(await leaveQuiz())) return;
+  work(event.currentTarget, async () => {
+    try { await rpc('logout'); } finally { showLogin(); }
+  });
+}
+$('logout-side').onclick = logout;
+$('logout-top').onclick = logout;
+window.addEventListener('scroll', () => $('topbar').classList.toggle('scrolled', window.scrollY > 8), {passive:true});
+
+const NAV = {
+  student:[['home','Utama','home'],['units','Unit & bahan','book'],['practice','Latihan','sparkle'],['quizzes','Ujian','quiz'],['results','Keputusan','trophy']],
+  admin:[['home','Ringkasan','chart'],['materials','Bahan','layers'],['practice','Latihan','sparkle'],['quizzes','Ujian','quiz'],['students','Pelajar','users'],['monitor','Pemantauan','pulse'],['admins','Admin','key']]
+};
+const TITLES = {
+  student:{home:'Utama', units:'Unit & bahan', practice:'Latihan', quizzes:'Ujian dalam talian', results:'Keputusan saya'},
+  admin:{home:'Ringkasan kelas', materials:'Urus bahan', practice:'Urus latihan', quizzes:'Urus ujian', students:'Urus pelajar', monitor:'Pemantauan pelajar', admins:'Urus pentadbir'}
+};
+function buildNav() {
+  if (!S.data) return;
+  const role = S.data.user.role;
+  let pending = 0;
+  if (role === 'student') {
+    const done = new Set(S.data.attempts.map(a => a.quiz));
+    pending = S.data.quizzes.filter(q => !done.has(q.id)).length;
+  }
+  $('nav').replaceChildren(h('div', {class:'nav-label'}, role === 'admin' ? 'PANEL PENSYARAH' : 'RUANG PELAJAR'),
+    ...NAV[role].map(([key, label, ic]) => h('button', {type:'button', 'aria-current': key === S.section ? 'page' : null, onclick:() => go(key)},
+      icon(ic, 19), h('span', {}, label), key === 'quizzes' && pending ? h('span', {class:'badge', 'aria-label': pending + ' ujian baharu'}, pending) : null)));
+}
+async function go(section, params = {}) {
+  if (S.quiz && !(await leaveQuiz())) return;
+  render(section, params);
+}
+function render(section, params = {}, keepScroll = false) {
+  if (!S.data) return;
+  S.section = section; S.params = params; S.screen++;
+  const role = S.data.user.role;
+  const pages = role === 'admin'
+    ? {home:adminHome, materials:adminMaterials, practice:adminPractice, quizzes:adminQuizzes, students:adminStudents, monitor:adminMonitor, admins:adminAdmins}
+    : {home:studentHome, units:studentUnits, practice:studentPractice, quizzes:studentQuizzes, results:studentResults};
+  if (!pages[section]) section = S.section = 'home';
+  buildNav();
+  $('page-title').textContent = TITLES[role][section];
+  $('page-sub').textContent = fmtLong.format(new Date());
+  const view = $('view');
+  view.replaceChildren(...[].concat(pages[section]()).filter(Boolean));
+  view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+  if (!keepScroll) window.scrollTo({top:0});
+}
+
+/* ================= STUDENT ================= */
+function sd() {
+  const d = S.data;
+  return {d, done:new Set(d.completed), attempted:new Map(d.attempts.map(a => [a.quiz, a]))};
+}
+const unitIndex = id => S.data.units.findIndex(u => u.id === id);
+const unitLabel = id => { const i = unitIndex(id); return i < 0 ? id : 'Unit ' + (i + 1); };
+const unitTitle = id => (S.data.units.find(u => u.id === id) || {}).title || id;
+const quizTitle = id => (S.data.quizzes.find(q => q.id === id) || {}).title || id;
+const materialTitle = id => (S.data.materials.find(m => m.id === id) || {}).title || 'Bahan';
+function orderedMaterials() {
+  return S.data.materials.slice().sort((a, b) => unitIndex(a.unit) - unitIndex(b.unit) || String(a.created).localeCompare(String(b.created)));
+}
+function typeIcon(type) { return h('span', {class:'type-ic ' + type}, icon(type === 'Pautan' ? 'link' : type === 'PowerPoint' ? 'layers' : 'file', 19)); }
+function typeTag(type) {
+  const cls = {PowerPoint:'accent', Nota:'ok', Pautan:'sky'}[type] || 'muted';
+  return h('span', {class:'tag ' + cls}, type === 'Nota' ? 'Nota tambahan' : type);
+}
+
+function studentHome() {
+  const {d, done, attempted} = sd();
+  const mats = orderedMaterials();
+  const doneN = mats.filter(m => done.has(m.id)).length;
+  const p = mats.length ? Math.round(100 * doneN / mats.length) : 0;
+  const pending = d.quizzes.filter(q => !attempted.has(q.id));
+  const avg = mean(scored(d.attempts).map(pct));
+  const next = mats.find(m => !done.has(m.id));
+  const hr = Number(new Intl.DateTimeFormat('en-GB', {hour:'numeric', hourCycle:'h23', timeZone:TZ}).format(new Date()));
+  const greet = hr < 12 ? 'Selamat pagi' : hr < 14 ? 'Selamat tengah hari' : hr < 19 ? 'Selamat petang' : 'Selamat malam';
+  const message = next ? 'Bahan seterusnya menanti anda dalam ' + unitLabel(next.unit) + ' · ' + unitTitle(next.unit) + '.'
+    : mats.length ? 'Hebat! Semua bahan yang diterbitkan telah anda selesaikan.' : 'Bahan pembelajaran akan muncul di sini sebaik sahaja pensyarah menerbitkannya.';
+  const hero = h('section', {class:'hero'},
+    h('div', {class:'hero-text'}, h('div', {class:'eyebrow'}, 'HUMAN STRUCTURE & FUNCTION'),
+      h('h1', {}, greet + ', ' + firstName(d.user.name) + '.'), h('p', {}, message),
+      h('div', {class:'hero-actions'},
+        next ? btn('Sambung: ' + next.title, 'arrow', () => go('units', {unit:next.unit, focus:next.id}), 'accent') : btn('Lihat semua unit', 'book', () => go('units'), 'accent'),
+        btn('Buat latihan', 'sparkle', () => go('practice'), 'glass'),
+        pending.length ? btn(pending.length + ' ujian menunggu', 'quiz', () => go('quizzes'), 'glass') : null)),
+    h('div', {class:'hero-ring'}, ring(p, 156, 12, h('strong', {}, p + '%'), h('span', {}, 'bahan selesai'))));
+  return [hero,
+    stats([['Bahan selesai', doneN + ' / ' + mats.length, 'book'], ['Ujian tersedia', pending.length, 'quiz', d.attempts.length + ' telah dihantar'],
+      ['Purata markah', avg === null ? '—' : Math.round(avg) + '%', 'trophy'], ['Latihan dibuat', (d.practiceAttempts || []).length, 'sparkle', 'boleh diulang']]),
+    block('Perjalanan unit anda', d.units.length, unitGrid(), btn('Semua unit', 'arrow', () => go('units'), 'ghost sm'))];
+}
+function unitStats(u) {
+  const {d, done, attempted} = sd();
+  const ms = d.materials.filter(m => m.unit === u.id), qs = d.quizzes.filter(q => q.unit === u.id);
+  const dn = ms.filter(m => done.has(m.id)).length, qd = qs.filter(q => attempted.has(q.id)).length;
+  const state = !ms.length && !qs.length ? 'empty' : dn === ms.length && qd === qs.length ? 'done' : dn || qd ? 'progress' : 'new';
+  return {ms, qs, dn, qd, state, p: ms.length ? Math.round(100 * dn / ms.length) : 0};
+}
+function unitGrid() {
+  return h('div', {class:'unit-grid'}, S.data.units.map((u, i) => {
+    const s = unitStats(u);
+    return h('button', {type:'button', class:'unit-tile ' + s.state, onclick:() => go('units', {unit:u.id})},
+      h('div', {class:'unit-top'}, h('span', {class:'unit-no'}, String(i + 1).padStart(2, '0')),
+        s.state === 'done' ? h('span', {class:'tag ok'}, icon('check', 13), 'Selesai')
+          : s.state === 'empty' ? h('span', {class:'tag muted'}, 'Akan datang')
+          : s.state === 'new' ? h('span', {class:'tag accent'}, 'Baharu') : h('span', {class:'tag sky'}, s.p + '%')),
+      h('h3', {}, u.title), h('p', {}, u.topics),
+      h('div', {class:'unit-foot'}, bar(s.p), h('small', {}, s.dn + '/' + s.ms.length + ' bahan · ' + s.qs.length + ' ujian')));
+  }));
+}
+function studentUnits() {
+  if (S.params.unit) return unitDetail(S.params.unit);
+  return [pageHead('Unit & bahan', 'Pilih unit untuk membuka slaid kuliah, nota tambahan dan ujian berkaitan.'), unitGrid()];
+}
+function unitDetail(id) {
+  const {d, done, attempted} = sd();
+  const i = unitIndex(id);
+  if (i < 0) { S.params = {}; return studentUnits(); }
+  const u = d.units[i], s = unitStats(u);
+  const ms = orderedMaterials().filter(m => m.unit === id);
+  const hero = h('section', {class:'unit-hero', 'data-no': String(i + 1).padStart(2, '0')},
+    h('button', {type:'button', class:'back', onclick:() => go('units')}, icon('back', 16), 'Semua unit'),
+    h('div', {class:'eyebrow'}, 'UNIT ' + (i + 1) + ' DARIPADA ' + d.units.length),
+    h('h1', {}, u.title),
+    h('div', {class:'chips'}, String(u.topics || '').split('·').map(t => t.trim()).filter(Boolean).map(t => h('span', {class:'chip'}, t))),
+    h('div', {class:'unit-progress'}, bar(s.p), h('span', {}, s.dn + ' / ' + ms.length + ' bahan selesai')));
+  const mats = block('Bahan pembelajaran', ms.length, ms.length
+    ? h('div', {class:'mat-list'}, ms.map((m, k) => materialCard(m, k, done.has(m.id), S.params.focus === m.id)))
+    : empty('book', 'Belum ada bahan', 'Bahan untuk unit ini belum diterbitkan. Semak semula kemudian.'));
+  const practices = d.practices.filter(p => p.unit === id);
+  const prac = practices.length ? block('Latihan unit ini', practices.length, h('div', {class:'card-grid'},
+    practices.map(p => practiceCard(p, (d.practiceAttempts || []).filter(a => a.practice === p.id)))), null) : null;
+  const quizzes = s.qs.length ? block('Ujian unit ini', s.qs.length, h('div', {class:'card-grid'}, s.qs.map(q => quizCard(q, attempted.get(q.id))))) : null;
+  const prev = d.units[i - 1], next = d.units[i + 1];
+  const pager = h('nav', {class:'pager', 'aria-label':'Unit lain'},
+    prev ? h('button', {type:'button', class:'btn ghost', onclick:() => go('units', {unit:prev.id})}, icon('back'), h('span', {class:'lbl'}, h('small', {}, 'Unit ' + i), h('strong', {}, prev.title))) : h('span'),
+    next ? h('button', {type:'button', class:'btn ghost', onclick:() => go('units', {unit:next.id})}, h('span', {class:'lbl'}, h('small', {}, 'Unit ' + (i + 2)), h('strong', {}, next.title)), icon('arrow')) : h('span'));
+  return [hero, mats, prac, quizzes, pager];
+}
+function materialCard(m, k, isDone, focus) {
+  const link = h('a', {class:'btn primary', target:'_blank', rel:'noopener noreferrer', hidden:true}, icon('external'), h('span', {}, 'Buka di tab baharu'));
+  const finish = h('button', {type:'button', class:'btn ghost', hidden:true}, icon('check'), h('span', {}, 'Tandakan selesai'));
+  const open = h('button', {type:'button', class:'btn ' + (isDone ? 'ghost' : 'primary')}, icon('eye'), h('span', {}, isDone ? 'Buka semula' : 'Buka bahan'));
+  open.onclick = () => work(open, async () => {
+    const r = await rpc('openMaterial', {id:m.id});
+    link.href = r.url; link.hidden = false; open.hidden = true; finish.hidden = isDone;
+    link.classList.add('pulse'); link.focus();
+  });
+  link.addEventListener('click', () => { link.classList.remove('pulse'); link.className = 'btn ghost'; if (!isDone) { finish.className = 'btn primary pulse'; } });
+  finish.onclick = () => work(finish, async () => {
+    await rpc('completeMaterial', {id:m.id});
+    await refresh('Bahan ditanda selesai. Teruskan momentum anda!');
+  });
+  let desc = null, more = null;
+  if (m.description) {
+    desc = h('p', {class:'desc' + (m.description.length > 200 ? ' clamp' : '')}, m.description);
+    if (m.description.length > 200) more = h('button', {type:'button', class:'more', onclick:e => {
+      const c = desc.classList.toggle('clamp'); e.currentTarget.textContent = c ? 'Baca lagi' : 'Ringkaskan'; }}, 'Baca lagi');
+  }
+  const card = h('article', {class:'mat' + (isDone ? ' done' : '') + (focus ? ' focus' : '')},
+    h('div', {class:'mat-step', 'aria-hidden':'true'}, isDone ? icon('check', 16) : String(k + 1)),
+    h('div', {}, h('div', {class:'mat-meta'}, typeTag(m.type), isDone ? h('span', {class:'tag ok'}, icon('check', 12), 'Selesai') : null),
+      h('h3', {}, m.title), desc, more, h('div', {class:'mat-actions'}, open, link, finish)));
+  if (focus) setTimeout(() => card.scrollIntoView({behavior:'smooth', block:'center'}), 350);
+  return card;
+}
+function quizCard(q, a) {
+  const mins = Math.max(1, Math.ceil(q.count * 0.75 + (q.meq || 0) * 4));
+  return h('article', {class:'quiz-card' + (a ? ' done' : '')},
+    h('div', {class:'quiz-top'}, h('span', {class:'chip'}, unitLabel(q.unit)), a ? h('span', {class:'tag ok'}, icon('check', 12), 'Dihantar') : h('span', {class:'tag accent'}, 'Belum dijawab')),
+    h('h3', {}, q.title),
+    h('p', {}, qCountText(q) + ' · anggaran ' + mins + ' minit'),
+    a && isPending(a) ? h('div', {class:'quiz-score'}, h('div', {}, h('span', {class:'tag warn'}, 'Menunggu semakan MEQ'), h('small', {}, fmtDate(a.date))))
+      : a ? h('div', {class:'quiz-score'}, ring(pct(a), 58, 6, h('strong', {class:'sm'}, pct(a) + '%')), h('div', {}, h('strong', {}, a.score + ' / ' + a.total + ' betul'), h('small', {}, fmtDate(a.date))))
+      : h('button', {type:'button', class:'btn primary block', onclick:e => startQuiz(q, e.currentTarget)}, icon('arrow'), h('span', {}, 'Mulakan ujian')));
+}
+function studentQuizzes() {
+  const {d, attempted} = sd();
+  const avail = d.quizzes.filter(q => !attempted.has(q.id)), sent = d.quizzes.filter(q => attempted.has(q.id));
+  return [pageHead('Ujian dalam talian', 'Setiap ujian menerima satu penghantaran sahaja. Anda boleh bergerak bebas antara soalan sebelum menghantar.'),
+    block('Tersedia untuk anda', avail.length, avail.length ? h('div', {class:'card-grid'}, avail.map(q => quizCard(q)))
+      : empty('quiz', 'Tiada ujian baharu', 'Ujian yang diterbitkan oleh pensyarah akan muncul di sini.')),
+    sent.length ? block('Telah dihantar', sent.length, h('div', {class:'card-grid'}, sent.map(q => quizCard(q, attempted.get(q.id))))) : null];
+}
+async function startQuiz(q, control) {
+  const ok = await modal({title:q.title, body:[h('p', {}, 'Ujian ini mengandungi ' + qCountText(q) + '. Soalan objektif ada empat pilihan; soalan MEQ dijawab dengan menaip.'),
+    h('ul', {class:'rules'}, h('li', {}, 'Hanya satu penghantaran dibenarkan.'), h('li', {}, 'Semak semua jawapan pada skrin semakan sebelum menghantar.'), h('li', {}, 'Papan kekunci: A–D atau 1–4 untuk memilih, ← → untuk bergerak.'))],
+    actions:[{label:'Belum lagi', value:false}, {label:'Mula sekarang', value:true, kind:'primary'}]});
+  if (!ok) return;
+  await work(control, async () => {
+    const screen = S.screen;
+    const r = await rpc('startQuiz', {id:q.id});
+    if (screen !== S.screen) return;
+    if (r.result) { await refresh('Anda telah menghantar ujian ini.'); render('results'); return; }
+    runQuiz(r.quiz, 'quiz');
+  });
+}
+function runQuiz(quiz, kind = 'quiz') {
+  S.quiz = {quiz, kind, answers:quiz.questions.map(q => q.type === 'meq' ? q.parts.map(() => '') : null), index:0, review:false};
+  S.screen++;
+  document.addEventListener('keydown', quizKeys);
+  drawQuiz();
+  window.scrollTo({top:0});
+}
+function endQuiz() { S.quiz = null; document.removeEventListener('keydown', quizKeys); }
+async function leaveQuiz() {
+  const ok = await confirmBox('Tinggalkan ' + (S.quiz && S.quiz.kind === 'practice' ? 'latihan' : 'ujian') + '?', 'Jawapan yang belum dihantar akan hilang. Anda boleh memulakan semula kemudian.', 'Tinggalkan', true);
+  if (ok) endQuiz();
+  return ok;
+}
+function drawQuiz(focusQuestion = true) {
+  const Q = S.quiz; if (!Q) return;
+  const n = Q.quiz.questions.length, answered = Q.quiz.questions.filter((_, i) => qAnswered(Q, i)).length;
+  const top = h('div', {class:'player-top'},
+    h('button', {type:'button', class:'btn ghost sm', onclick:() => leaveQuiz().then(ok => ok && render(Q.kind === 'practice' ? 'practice' : 'quizzes'))}, icon('x', 16), h('span', {}, 'Keluar')),
+    h('div', {class:'player-title'}, h('strong', {}, Q.quiz.title), h('small', {id:'pl-count'}, answered + ' daripada ' + n + ' dijawab')));
+  const meter = h('div', {class:'player-meter', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':n, 'aria-valuenow':answered}, h('span', {id:'pl-meter', style:'width:' + (100 * answered / n) + '%'}));
+  const dots = h('div', {class:'dots', 'aria-label':'Navigasi soalan'},
+    Q.quiz.questions.map((_, i) => h('button', {type:'button', class:'dot' + (i === Q.index && !Q.review ? ' current' : '') + (qAnswered(Q, i) ? ' answered' : ''),
+      'aria-label':'Soalan ' + (i + 1) + (qAnswered(Q, i) ? ', dijawab' : ''), onclick:() => { Q.review = false; Q.index = i; drawQuiz(); }}, String(i + 1))),
+    h('button', {type:'button', class:'dot review' + (Q.review ? ' current' : ''), onclick:() => { Q.review = true; drawQuiz(); }}, icon('flag', 14), 'Semak'));
+  $('page-title').textContent = Q.kind === 'practice' ? 'Latihan sedang berjalan' : 'Ujian sedang berjalan';
+  $('view').replaceChildren(h('div', {class:'player'}, top, meter, dots, Q.review ? reviewPane() : questionPane()));
+  if (focusQuestion) { const t = $('view').querySelector('.q-text,.q-card h2'); if (t) t.focus({preventScroll:true}); }
+}
+function questionPane() {
+  const Q = S.quiz, q = Q.quiz.questions[Q.index], n = Q.quiz.questions.length, last = Q.index === n - 1;
+  if (q.type === 'meq') return meqPane(Q, q, n, last);
+  return h('section', {class:'q-card'},
+    h('div', {class:'q-no'}, 'Soalan ' + (Q.index + 1) + ' / ' + n),
+    h('h2', {class:'q-text', tabindex:'-1'}, q.text),
+    h('div', {class:'options', role:'radiogroup', 'aria-label':'Pilihan jawapan'}, q.options.map((o, i) =>
+      h('button', {type:'button', role:'radio', 'aria-checked':String(Q.answers[Q.index] === i), class:'opt' + (Q.answers[Q.index] === i ? ' chosen' : ''), onclick:() => choose(i)},
+        h('span', {class:'opt-key'}, LETTERS[i]), h('span', {}, o)))),
+    h('div', {class:'q-nav'},
+      h('button', {type:'button', class:'btn ghost', disabled:Q.index === 0, onclick:() => step(-1)}, icon('back'), h('span', {}, 'Sebelumnya')),
+      last ? h('button', {type:'button', class:'btn accent', onclick:() => { Q.review = true; drawQuiz(); }}, h('span', {}, 'Semak & hantar'), icon('flag'))
+        : h('button', {type:'button', class:'btn primary', onclick:() => step(1)}, h('span', {}, 'Seterusnya'), icon('arrow'))),
+    h('p', {class:'kbd-hint'}, 'Pintasan: ', h('kbd', {}, 'A'), '–', h('kbd', {}, 'D'), ' pilih · ', h('kbd', {}, '←'), ' ', h('kbd', {}, '→'), ' gerak'));
+}
+function choose(i) {
+  const Q = S.quiz, at = Q.index;
+  Q.answers[at] = i;
+  drawQuiz(false);
+  if (at < Q.quiz.questions.length - 1) setTimeout(() => { if (S.quiz === Q && !Q.review && Q.index === at) { Q.index++; drawQuiz(); } }, 420);
+}
+function step(dir) {
+  const Q = S.quiz, n = Q.quiz.questions.length;
+  if (dir > 0 && Q.index === n - 1) { Q.review = true; return drawQuiz(); }
+  Q.index = Math.max(0, Math.min(n - 1, Q.index + dir));
+  drawQuiz();
+}
+function liveProgress() {
+  const Q = S.quiz; if (!Q) return;
+  const n = Q.quiz.questions.length, answered = Q.quiz.questions.filter((_, i) => qAnswered(Q, i)).length;
+  const c = $('pl-count'), m = $('pl-meter');
+  if (c) c.textContent = answered + ' daripada ' + n + ' dijawab';
+  if (m) m.style.width = (100 * answered / n) + '%';
+  document.querySelectorAll('.dots .dot:not(.review)').forEach((d, i) => d.classList.toggle('answered', qAnswered(Q, i)));
+}
+function meqPane(Q, q, n, last) {
+  const total = q.parts.reduce((s, p) => s + Number(p.marks), 0);
+  const ans = Q.answers[Q.index];
+  return h('section', {class:'q-card'},
+    h('div', {class:'q-no'}, 'Soalan ' + (Q.index + 1) + ' / ' + n + ' · MEQ · ' + total + ' markah'),
+    q.text ? h('h2', {class:'q-text', tabindex:'-1'}, q.text) : null,
+    q.parts.map((p, j) => {
+      const ta = h('textarea', {rows:5, maxlength:3000, 'aria-label':'Jawapan bahagian ' + (j + 1), placeholder:'Taip jawapan anda di sini…'});
+      ta.value = ans[j];
+      ta.addEventListener('input', () => { ans[j] = ta.value; liveProgress(); });
+      return h('div', {class:'meq-part'},
+        h('div', {class:'meq-q'}, h('span', {class:'tag sky'}, '(' + String.fromCharCode(97 + j) + ')'), h('span', {}, p.text), h('span', {class:'tag muted'}, p.marks + ' markah')),
+        ta);
+    }),
+    h('div', {class:'q-nav'},
+      h('button', {type:'button', class:'btn ghost', disabled:Q.index === 0, onclick:() => step(-1)}, icon('back'), h('span', {}, 'Sebelumnya')),
+      last ? h('button', {type:'button', class:'btn accent', onclick:() => { Q.review = true; drawQuiz(); }}, h('span', {}, 'Semak & hantar'), icon('flag'))
+        : h('button', {type:'button', class:'btn primary', onclick:() => step(1)}, h('span', {}, 'Seterusnya'), icon('arrow'))),
+    h('p', {class:'kbd-hint'}, 'Jawapan disimpan semasa anda menaip. Anda boleh bergerak antara soalan dengan bebas.'));
+}
+function quizKeys(e) {
+  const Q = S.quiz;
+  if (!Q || Q.review || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target && /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) return;
+  const isMeq = Q.quiz.questions[Q.index].type === 'meq';
+  const map = {a:0, b:1, c:2, d:3, '1':0, '2':1, '3':2, '4':3}, k = e.key.toLowerCase();
+  if (k in map) { if (isMeq) return; e.preventDefault(); choose(map[k]); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+}
+function reviewPane() {
+  const Q = S.quiz, qs = Q.quiz.questions;
+  const missing = qs.filter((q, i) => q.type !== 'meq' && !qAnswered(Q, i)).length;
+  const blankMeq = qs.filter((q, i) => q.type === 'meq' && !qAnswered(Q, i)).length;
+  return h('section', {class:'q-card'},
+    h('div', {class:'q-no'}, 'Semakan akhir'),
+    h('h2', {tabindex:'-1', style:'outline:none;margin-top:.4rem'}, missing ? missing + ' soalan belum dijawab' : 'Semua soalan wajib telah dijawab'),
+    h('p', {style:'margin-top:.3rem'}, missing ? 'Klik pada soalan bertanda untuk melengkapkannya sebelum menghantar.'
+      : blankMeq ? blankMeq + ' soalan MEQ masih kosong. Anda boleh menghantar, tetapi markah bahagian itu ialah sifar.' : 'Semak sekali lagi jika perlu, kemudian hantar jawapan anda.'),
+    h('div', {class:'review-grid'}, qs.map((q, i) => {
+      const meq = q.type === 'meq', done = qAnswered(Q, i), miss = !meq && !done;
+      return h('button', {type:'button', class:'review-item' + (miss ? ' missing' : ''), onclick:() => { Q.review = false; Q.index = i; drawQuiz(); }},
+        h('span', {class:'review-no'}, String(i + 1)),
+        h('span', {class:'review-q'}, (meq ? '[MEQ] ' : '') + (q.text || q.parts[0].text)),
+        h('span', {class:'review-a'}, meq ? (done ? '✎' : '–') : (done ? LETTERS[Q.answers[i]] : '?')));
+    })),
+    h('div', {class:'q-nav'},
+      h('button', {type:'button', class:'btn ghost', onclick:() => { Q.review = false; drawQuiz(); }}, icon('back'), h('span', {}, 'Kembali ke soalan')),
+      h('button', {type:'button', class:'btn accent', disabled:missing > 0, onclick:e => submitQuiz(e.currentTarget)}, icon('check'), h('span', {}, 'Hantar jawapan'))));
+}
+
+async function submitQuiz(control) {
+  const Q = S.quiz, practice = Q.kind === 'practice';
+  if (!(await confirmBox(practice ? 'Hantar latihan ini?' : 'Hantar jawapan sekarang?',
+    practice ? 'Markah direkodkan dan anda boleh mengulang latihan ini bila-bila masa.' : 'Selepas dihantar, jawapan tidak boleh diubah dan markah akan direkodkan.', 'Hantar'))) return;
+  await work(control, async () => {
+    const r = await rpc(practice ? 'submitPractice' : 'submitQuiz', {id:Q.quiz.id, answers:Q.answers});
+    endQuiz();
+    try { S.data = await rpc('dashboard'); } catch (e) { /* result is shown regardless */ }
+    if (practice) showPracticeResult(r, Q); else showResult(r.result, Q.quiz.title);
+  });
+}
+function showResult(res, title) {
+  S.section = 'quizzes'; S.params = {}; S.screen++;
+  buildNav();
+  $('page-title').textContent = TITLES.student.quizzes;
+  const pending = isPending(res), has = Number(res.total) > 0;
+  const p = has ? pct(res) : 0;
+  const msg = pending ? ['Jawapan dihantar', 'Bahagian MEQ akan disemak oleh pensyarah. Markah penuh dipaparkan di halaman Keputusan selepas dimarkahkan.']
+    : p >= 80 ? ['Cemerlang!', 'Penguasaan anda sangat baik. Teruskan ke unit seterusnya.']
+    : p >= 50 ? ['Bagus, hampir sampai!', 'Ulang kaji semula bahan unit ini untuk mengukuhkan konsep yang terlepas.']
+    : ['Teruskan usaha', 'Buka semula slaid dan nota unit ini, kemudian fokus pada konsep utama.'];
+  const q = S.data.quizzes.find(x => x.id === res.quiz);
+  const card = h('section', {class:'result'},
+    h('div', {class:'eyebrow dark'}, 'UJIAN DIHANTAR'), h('h1', {}, title),
+    has ? ring(p, 184, 14, h('strong', {}, p + '%'), h('span', {}, res.score + ' / ' + res.total + (pending ? ' betul (bahagian MCQ)' : ' betul')))
+      : ring(100, 184, 14, h('strong', {class:'sm'}, 'MEQ'), h('span', {}, 'menunggu semakan')),
+    h('h2', {}, msg[0]), h('p', {}, msg[1]),
+    h('div', {class:'row'}, btn('Lihat semua keputusan', 'trophy', () => go('results'), 'primary'), q ? btn('Kembali ke ' + unitLabel(q.unit), 'book', () => go('units', {unit:q.unit}), 'ghost') : null));
+  if (!pending && p >= 80) {
+    const colors = ['#0d6b58','#f0a43a','#3bb08f','#8fe0c6','#1d4f7a'];
+    card.prepend(h('div', {class:'confetti', 'aria-hidden':'true'}, Array.from({length:36}, (_, i) =>
+      h('i', {style:'left:' + (Math.random() * 100) + '%;background:' + colors[i % colors.length] + ';animation-delay:' + (Math.random() * .6) + 's'}))));
+  }
+  $('view').replaceChildren(card);
+  window.scrollTo({top:0});
+}
+function studentResults() {
+  const list = S.data.attempts.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const head = pageHead('Keputusan saya', 'Rekod semua ujian yang telah anda hantar.');
+  if (!list.length) return [head, empty('trophy', 'Belum ada keputusan', 'Markah anda akan dipaparkan di sini selepas menghantar ujian pertama.', btn('Lihat ujian tersedia', 'arrow', () => go('quizzes'), 'primary'))];
+  const ps = scored(list).map(pct);
+  return [head,
+    stats([['Ujian dihantar', list.length, 'quiz'], ['Purata markah', ps.length ? Math.round(mean(ps)) + '%' : '—', 'chart'], ['Markah tertinggi', ps.length ? Math.max(...ps) + '%' : '—', 'trophy']]),
+    h('section', {class:'panel flush'}, list.map(a => h('div', {class:'result-row'},
+      h('div', {}, h('strong', {}, a.title || quizTitle(a.quiz)), h('small', {}, fmtDate(a.date))),
+      h('div', {class:'rr-bar'}, isPending(a) ? null : bar(pct(a), gradeOf(pct(a)))),
+      isPending(a) ? h('div', {class:'rr-score'}, h('span', {class:'tag warn'}, 'Menunggu semakan'))
+        : h('div', {class:'rr-score'}, h('strong', {}, pct(a) + '%'), h('small', {}, a.score + ' / ' + a.total)))))];
+}
+
+/* ---- latihan: pelajar ---- */
+function levelOf(p) {
+  if (p === null || p === undefined) return null;
+  return p >= 80 ? {label:'Cemerlang', cls:'ok'} : p >= 60 ? {label:'Baik', cls:'sky'}
+    : p >= 40 ? {label:'Sederhana', cls:'warn'} : {label:'Perlu bimbingan', cls:'danger'};
+}
+function levelTag(lv) { return lv ? h('span', {class:'tag ' + lv.cls}, lv.label) : h('span', {class:'tag muted'}, 'Belum ada'); }
+function practiceStats(list) {
+  const sorted = list.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const withMarks = sorted.filter(a => Number(a.total) > 0);
+  const latest = new Map();
+  withMarks.forEach(a => latest.set(a.practice, a));
+  const all = withMarks.map(pct), cur = [...latest.values()].map(pct);
+  const now = cur.length ? Math.round(mean(cur)) : null;
+  return {n:list.length, unique:new Set(list.map(a => a.practice)).size, avg:all.length ? Math.round(mean(all)) : null,
+    best:all.length ? Math.max(...all) : null, cur:now, level:levelOf(now)};
+}
+const practiceTitle = id => (S.data.practices.find(p => p.id === id) || {}).title || id;
+const newest = list => list.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+function studentPractice() {
+  const d = S.data, mine = d.practiceAttempts || [], st = practiceStats(mine);
+  const by = new Map();
+  mine.forEach(a => { if (!by.has(a.practice)) by.set(a.practice, []); by.get(a.practice).push(a); });
+  const cards = d.practices.length
+    ? h('div', {class:'card-grid'}, d.practices.map(p => practiceCard(p, by.get(p.id) || [])))
+    : empty('sparkle', 'Belum ada latihan', 'Latihan yang diterbitkan oleh pensyarah akan muncul di sini.');
+  const history = mine.length ? block('Sejarah percubaan', mine.length, h('section', {class:'panel flush'},
+    newest(mine).slice(0, 30).map(a => {
+      const sc = Number(a.total) > 0;
+      return h('div', {class:'result-row'},
+        h('div', {}, h('strong', {}, a.title || practiceTitle(a.practice)), h('small', {}, fmtDate(a.date))),
+        h('div', {class:'rr-bar'}, sc ? bar(pct(a), gradeOf(pct(a))) : null),
+        h('div', {class:'rr-score'}, sc ? [h('strong', {}, pct(a) + '%'), h('small', {}, a.score + ' / ' + a.total)] : h('span', {class:'tag muted'}, 'Esei')));
+    }))) : null;
+  return [pageHead('Latihan', 'Latihan boleh diulang seberapa kerap yang anda mahu. Setiap percubaan direkodkan. Jawapan betul dan skema MEQ dipaparkan selepas menghantar.'),
+    stats([['Latihan dibuat', st.n, 'sparkle'], ['Latihan berbeza', st.unique + ' / ' + d.practices.length, 'layers'],
+      ['Purata markah', st.avg === null ? '—' : st.avg + '%', 'chart'], ['Tahap pencapaian', st.level ? st.level.label : '—', 'trophy']]),
+    block('Senarai latihan', d.practices.length, cards), history];
+}
+function practiceCard(p, list) {
+  const st = practiceStats(list), last = newest(list)[0];
+  return h('article', {class:'quiz-card'},
+    h('div', {class:'quiz-top'}, h('span', {class:'chip'}, unitLabel(p.unit)),
+      list.length ? h('span', {class:'tag sky'}, list.length + ' percubaan') : h('span', {class:'tag accent'}, 'Baharu')),
+    h('h3', {}, p.title),
+    h('p', {}, qCountText(p) + (st.best !== null ? ' · terbaik ' + st.best + '%' : '')),
+    last ? h('small', {}, 'Terkini: ' + (Number(last.total) > 0 ? pct(last) + '% · ' : '') + fmtDate(last.date)) : null,
+    h('button', {type:'button', class:'btn primary block', onclick:e => startPractice(p, e.currentTarget)},
+      icon(list.length ? 'refresh' : 'arrow'), h('span', {}, list.length ? 'Cuba lagi' : 'Mulakan latihan')));
+}
+function startPractice(p, control) {
+  return work(control, async () => {
+    const screen = S.screen;
+    const r = await rpc('startPractice', {id:p.id});
+    if (screen !== S.screen) return;
+    runQuiz(r.quiz, 'practice');
+  });
+}
+function showPracticeResult(r, Q) {
+  S.section = 'practice'; S.params = {}; S.screen++;
+  buildNav();
+  $('page-title').textContent = TITLES.student.practice;
+  const res = r.result, has = Number(res.total) > 0, p = has ? pct(res) : 0;
+  const msg = !has ? ['Jawapan direkodkan', 'Bandingkan jawapan anda dengan skema di bawah untuk menilai diri sendiri.']
+    : p >= 80 ? ['Cemerlang!', 'Penguasaan anda sangat baik. Cuba latihan lain atau ulang untuk mengukuhkan.']
+    : p >= 50 ? ['Bagus, teruskan!', 'Semak jawapan yang salah di bawah, kemudian cuba lagi.']
+    : ['Jangan putus asa', 'Ulang kaji bahan unit ini dan cuba latihan ini sekali lagi.'];
+  const card = h('section', {class:'result'},
+    h('div', {class:'eyebrow dark'}, 'LATIHAN DIHANTAR'), h('h1', {}, Q.quiz.title),
+    has ? ring(p, 184, 14, h('strong', {}, p + '%'), h('span', {}, res.score + ' / ' + res.total + ' betul'))
+      : ring(100, 184, 14, h('strong', {class:'sm'}, 'MEQ'), h('span', {}, 'tiada markah auto')),
+    h('h2', {}, msg[0]), h('p', {}, msg[1]),
+    h('div', {class:'row'}, btn('Ulang latihan ini', 'refresh', e => startPractice({id:Q.quiz.id}, e.currentTarget), 'primary'),
+      btn('Senarai latihan', 'sparkle', () => go('practice'), 'ghost')));
+  const review = h('div', {style:'display:grid;gap:.7rem;max-width:760px;width:100%;margin:1.2rem auto 0'},
+    h('h2', {}, 'Semakan jawapan'),
+    Q.quiz.questions.map((q, i) => {
+      if (q.type === 'meq') {
+        const mine = Q.answers[i], model = (r.model && r.model[i]) || [];
+        return h('article', {class:'panel', style:'display:grid;gap:.6rem'},
+          h('div', {class:'row'}, h('span', {class:'tag sky'}, 'MEQ'), h('strong', {style:'white-space:pre-line'}, (i + 1) + '. ' + (q.text || ''))),
+          q.parts.map((part, j) => h('div', {class:'pv-part'},
+            h('div', {class:'meq-q'}, h('span', {class:'tag sky'}, '(' + String.fromCharCode(97 + j) + ')'), h('span', {}, part.text), h('span', {class:'tag muted'}, part.marks + ' markah')),
+            h('div', {}, h('small', {}, 'Jawapan anda'), h('p', {class:'ans-student'}, (mine[j] || '').trim() || '(kosong)')),
+            h('div', {}, h('small', {}, 'Skema jawapan'), h('p', {class:'pv-ans'}, model[j] || 'Tiada skema disediakan.')))));
+      }
+      const ok = Q.answers[i] === r.correct[i];
+      return h('article', {class:'panel', style:'display:grid;gap:.4rem'},
+        h('div', {class:'row'}, h('span', {class:'tag ' + (ok ? 'ok' : 'danger')}, ok ? 'Betul' : 'Salah'), h('strong', {}, (i + 1) + '. ' + q.text)),
+        h('p', {}, 'Jawapan anda: ' + LETTERS[Q.answers[i]] + '. ' + q.options[Q.answers[i]]),
+        ok ? null : h('p', {style:'color:var(--good);font-weight:700'}, 'Jawapan betul: ' + LETTERS[r.correct[i]] + '. ' + q.options[r.correct[i]]));
+    }));
+  $('view').replaceChildren(card, review);
+  window.scrollTo({top:0});
+}
+
+/* ================= ADMIN ================= */
+function adminCalc() {
+  const d = S.data;
+  const pub = d.materials.filter(isActive), pubIds = new Set(pub.map(m => m.id));
+  const week = 7 * 864e5, now = Date.now();
+  const rows = d.students.map(s => {
+    const doneN = s.completed.filter(id => pubIds.has(id)).length, ps = scored(s.attempts).map(pct), pr = s.practice || [];
+    return {...s, on:isActive(s), doneN, prog: pub.length ? Math.round(100 * doneN / pub.length) : 0, avg: ps.length ? Math.round(mean(ps)) : null,
+      quiet: s.logins > 0 && (!s.lastActivity || now - new Date(s.lastActivity) > week), pr, pst: practiceStats(pr)};
+  });
+  return {d, pub, rows};
+}
+const studentName = id => (S.data.students.find(s => s.id === id) || {}).name || id;
+const ACT = {LOGIN:['log masuk ke portal', 'user'], OPEN:['membuka', 'eye'], COMPLETE:['menyelesaikan', 'check']};
+function feed(events, limit) {
+  const list = events.slice(0, limit);
+  if (!list.length) return empty('pulse', 'Belum ada aktiviti', 'Aktiviti log masuk dan bahan pelajar akan dipaparkan di sini.');
+  return h('div', {class:'feed'}, list.map(ev => {
+    const [verb, ic] = ACT[ev.action] || [ev.action, 'pulse'];
+    return h('div', {class:'feed-item'}, h('span', {class:'feed-ic ' + ev.action}, icon(ic, 16)),
+      h('div', {class:'txt'}, h('strong', {}, studentName(ev.student)), ' ', h('span', {}, verb), ev.target && ev.action !== 'LOGIN' ? [' ', h('strong', {}, materialTitle(ev.target))] : null),
+      h('time', {datetime:ev.date, title:fmtDate(ev.date)}, ago(ev.date)));
+  }));
+}
+function activityChart(events) {
+  const days = Array.from({length:14}, (_, i) => dayKey(Date.now() - (13 - i) * 864e5));
+  const sets = Object.fromEntries(days.map(k => [k, new Set()]));
+  events.forEach(e => { const k = dayKey(e.date); if (sets[k]) sets[k].add(e.student); });
+  const vals = days.map(k => sets[k].size), max = Math.max(1, ...vals);
+  const chart = h('div', {class:'chart', role:'img', 'aria-label':'Pelajar aktif harian bagi 14 hari terakhir'},
+    h('div', {class:'grid-line', style:'top:0'}, h('span', {class:'grid-label'}, max + ' pelajar')),
+    h('div', {class:'grid-line', style:'top:50%'}),
+    days.map((k, i) => {
+      const label = fmtShort.format(new Date(k + 'T12:00:00+08:00'));
+      return h('div', {class:'col' + (i === 13 ? ' today' : ''), tabindex:'0', 'aria-label':label + ': ' + vals[i] + ' pelajar aktif'},
+        h('span', {class:'tip'}, label + ' · ' + vals[i] + ' pelajar'), h('span', {class:'bar-v', style:'height:' + (vals[i] ? Math.max(3, 100 * vals[i] / max) : 0) + '%'}));
+    }));
+  const axis = h('div', {class:'x-axis', 'aria-hidden':'true'}, days.map((k, i) => h('span', {}, i === 13 ? 'Hari ini' : fmtShort.format(new Date(k + 'T12:00:00+08:00')))));
+  return [chart, axis, h('p', {class:'chart-note'}, 'Pelajar unik yang log masuk atau membuka bahan setiap hari, berdasarkan 100 rekod aktiviti terkini.')];
+}
+function adminHome() {
+  const {d, pub, rows} = adminCalc();
+  const act = rows.filter(r => r.on), logged = act.filter(r => r.logins > 0);
+  const allAtt = rows.flatMap(r => scored(r.attempts));
+  const allPr = rows.flatMap(r => r.pr);
+  const avgProg = act.length ? Math.round(mean(act.map(r => r.prog))) : 0;
+  const avgScore = allAtt.length ? Math.round(mean(allAtt.map(pct))) : null;
+  const reach = act.length ? Math.round(100 * logged.length / act.length) : 0;
+  const never = act.filter(r => !r.logins).length, quiet = act.filter(r => r.quiet).length;
+  const pendingMeq = rows.reduce((n, r) => n + r.attempts.filter(isPending).length, 0);
+  const draftM = d.materials.length - pub.length, draftQ = d.quizzes.filter(q => !isActive(q)).length, draftP = d.practices.filter(q => !isActive(q)).length;
+  const hero = h('section', {class:'hero'},
+    h('div', {class:'hero-text'}, h('div', {class:'eyebrow'}, 'GCSF 2013 · PANEL PENSYARAH'), h('h1', {}, 'Selamat datang, ' + firstName(d.user.name) + '.'),
+      h('p', {}, act.length + ' pelajar aktif · ' + pub.length + ' bahan diterbitkan · ' + d.practices.filter(isActive).length + ' latihan · ' + d.quizzes.filter(isActive).length + ' ujian dibuka.'),
+      h('div', {class:'hero-actions'}, btn('Tambah bahan', 'plus', () => go('materials', {add:1}), 'accent'), btn('Cipta latihan', 'sparkle', () => go('practice', {add:1}), 'glass'),
+        btn('Cipta ujian', 'quiz', () => go('quizzes', {add:1}), 'glass'), btn('Pemantauan', 'pulse', () => go('monitor'), 'glass'))),
+    h('div', {class:'hero-ring'}, ring(reach, 156, 12, h('strong', {}, reach + '%'), h('span', {}, 'pernah log masuk'))));
+  const attnItem = (n, text, ic, cls, onclick) => h('button', {type:'button', class:'attn-item', onclick},
+    h('span', {class:'feed-ic ' + cls}, icon(ic, 18)), h('div', {}, h('strong', {}, n), h('span', {}, text)), icon('chevron', 16));
+  const attention = h('div', {class:'attn'},
+    attnItem(never, 'pelajar belum pernah log masuk', 'user', 'LOGIN', () => go('monitor', {filter:'never'})),
+    attnItem(quiet, 'pelajar senyap lebih 7 hari', 'moon', 'OPEN', () => go('monitor', {filter:'quiet'})),
+    attnItem(draftM, 'bahan masih dalam draf', 'layers', 'COMPLETE', () => { S.ui.mat.status = 'draft'; S.ui.mat.unit = 'all'; go('materials'); }),
+    attnItem(draftP, 'latihan masih dalam draf', 'sparkle', 'COMPLETE', () => go('practice')),
+    attnItem(pendingMeq, 'jawapan MEQ menunggu semakan', 'file', 'OPEN', () => go('quizzes')),
+    attnItem(draftQ, 'ujian masih dalam draf', 'quiz', 'COMPLETE', () => go('quizzes')));
+  const coverage = h('div', {class:'cov'}, d.units.map((u, i) => {
+    const ms = d.materials.filter(m => m.unit === u.id), p = ms.filter(isActive).length, qn = d.quizzes.filter(q => q.unit === u.id && isActive(q)).length;
+    return h('button', {type:'button', class:'cov-row', onclick:() => { S.ui.mat.unit = u.id; S.ui.mat.status = 'all'; go('materials'); }},
+      h('span', {class:'unit-no sm'}, String(i + 1).padStart(2, '0')), h('span', {class:'t'}, u.title),
+      h('span', {class:'tag ' + (p ? 'ok' : 'muted')}, p + ' bahan'), h('span', {class:'tag ' + (qn ? 'accent' : 'muted')}, qn + ' ujian'));
+  }));
+  return [hero,
+    stats([['Pelajar aktif', act.length, 'users', 'daripada ' + rows.length + ' berdaftar'], ['Purata bahan selesai', avgProg + '%', 'book', 'daripada ' + pub.length + ' bahan diterbitkan'],
+      ['Purata markah ujian', avgScore === null ? '—' : avgScore + '%', 'trophy', allAtt.length + ' dimarkah'], ['Percubaan latihan', allPr.length, 'sparkle', rows.filter(r => r.pr.length).length + ' pelajar terlibat']]),
+    h('div', {class:'two'}, panel('Pelajar aktif harian', activityChart(d.events)), panel('Perlu perhatian', attention)),
+    h('div', {class:'two even'}, panel('Liputan unit', coverage), panel('Aktiviti terkini', feed(d.events, 8), btn('Lihat semua', 'arrow', () => go('monitor'), 'ghost sm')))];
+}
+
+/* ---- materials ---- */
+function adminMaterials() {
+  const d = S.data, ui = S.ui.mat;
+  const unitSel = h('select', {'aria-label':'Tapis mengikut unit'}, h('option', {value:'all'}, 'Semua unit'), d.units.map((u, i) => h('option', {value:u.id}, 'Unit ' + (i + 1) + ' · ' + u.title)));
+  unitSel.value = ui.unit;
+  unitSel.onchange = () => { ui.unit = unitSel.value; render('materials', {}, true); };
+  const inUnit = d.materials.filter(m => ui.unit === 'all' || m.unit === ui.unit);
+  const counts = {all:inUnit.length, pub:inUnit.filter(isActive).length, draft:inUnit.filter(m => !isActive(m)).length};
+  const seg = h('div', {class:'seg', role:'group', 'aria-label':'Status'}, [['all', 'Semua'], ['pub', 'Diterbitkan'], ['draft', 'Draf']].map(([k, l]) =>
+    h('button', {type:'button', 'aria-pressed':String(ui.status === k), onclick:() => { ui.status = k; render('materials', {}, true); }}, l, h('span', {class:'count'}, counts[k]))));
+  const list = inUnit.filter(m => ui.status === 'all' || (ui.status === 'pub') === isActive(m));
+  const groups = d.units.map((u, i) => ({u, i, items:list.filter(m => m.unit === u.id).sort((a, b) => String(b.created).localeCompare(String(a.created)))})).filter(g => g.items.length);
+  if (S.params.add) setTimeout(materialSheet, 60);
+  return [pageHead('Urus bahan', 'Muat naik slaid kuliah atau nota, simpan sebagai draf, kemudian terbitkan apabila akses Drive sudah dikongsi.', btn('Tambah bahan', 'plus', materialSheet, 'primary')),
+    h('div', {class:'toolbar'}, unitSel, seg),
+    groups.length ? h('div', {}, groups.map(g => h('section', {class:'group'},
+      h('div', {class:'group-head'}, h('span', {class:'unit-no sm'}, String(g.i + 1).padStart(2, '0')), h('h3', {}, g.u.title), h('span', {class:'count'}, g.items.length)),
+      h('div', {class:'panel flush'}, g.items.map(m => h('div', {class:'list-row'}, typeIcon(m.type),
+        h('div', {class:'lr-main'}, h('strong', {}, m.title), h('small', {}, (m.type === 'Nota' ? 'Nota tambahan' : m.type) + ' · disimpan ' + ago(m.created))),
+        h('a', {class:'icon-btn', href:m.url, target:'_blank', rel:'noopener noreferrer', title:'Buka bahan', 'aria-label':'Buka ' + m.title}, icon('external', 17)),
+        isActive(m) ? null : h('button', {type:'button', class:'icon-btn', title:'Padam draf', 'aria-label':'Padam draf ' + m.title, onclick:e => deleteDraft(m, e.currentTarget)}, icon('trash', 17)),
+        pubSwitch(m, 'material')))))))
+      : empty('layers', d.materials.length ? 'Tiada bahan sepadan' : 'Belum ada bahan', d.materials.length ? 'Tukar penapis unit atau status untuk melihat bahan lain.' : 'Mulakan dengan memuat naik slaid kuliah pertama anda.', btn('Tambah bahan', 'plus', materialSheet, 'primary'))];
+}
+async function deleteDraft(m, control, kind = 'material') {
+  const extra = kind === 'material' ? ' Jika fail dimuat naik melalui portal, ia turut dibuang ke tong sampah Google Drive.' : '';
+  const ok = await confirmBox('Padam draf ini?', '"' + m.title + '" akan dipadam kekal.' + extra + ' Tindakan ini tidak boleh dibatalkan.', 'Padam draf', true);
+  if (!ok) return;
+  await work(control, async () => {
+    await rpc(kind === 'material' ? 'deleteMaterial' : 'deleteDraft', {id:m.id, kind});
+    await refresh('Draf dipadam.');
+  });
+}
+const draftDelete = (item, kind, deletable) => deletable && !isActive(item)
+  ? h('button', {type:'button', class:'icon-btn', title:'Padam draf', 'aria-label':'Padam draf ' + item.title, onclick:e => deleteDraft(item, e.currentTarget, kind)}, icon('trash', 17)) : null;
+function pubSwitch(item, kind) {
+  const on = isActive(item);
+  const input = h('input', {type:'checkbox', role:'switch', checked:on, 'aria-label':'Terbitkan ' + item.title});
+  const text = h('span', {class:'sw-text'}, on ? 'Diterbitkan' : 'Draf');
+  input.addEventListener('change', async () => {
+    const want = input.checked;
+    if (want && kind === 'material' && !(await confirmBox('Terbitkan bahan ini?', 'Pastikan fail di Google Drive dikongsi sebagai "Sesiapa yang mempunyai pautan boleh lihat" supaya pelajar dapat membukanya.', 'Terbitkan'))) { input.checked = on; return; }
+    text.textContent = want ? 'Diterbitkan' : 'Draf';
+    await work(input, async () => {
+      try { await rpc('setVisibility', {id:item.id, kind, active:want}); }
+      catch (e) { input.checked = on; text.textContent = on ? 'Diterbitkan' : 'Draf'; throw e; }
+      await refresh(want ? 'Kini boleh dilihat oleh pelajar.' : 'Disembunyikan daripada pelajar.');
+    });
+  });
+  return h('label', {class:'switch'}, input, h('span', {class:'track'}), text);
+}
+function radioCards(name, options, def) {
+  return h('div', {class:'radio-cards', role:'radiogroup'}, options.map(([v, l, ic, sub]) =>
+    h('label', {class:'rc'}, h('input', {type:'radio', name, value:v, checked:v === def}), h('span', {class:'rc-body'}, icon(ic, 20), h('strong', {}, l), h('small', {}, sub)))));
+}
+function unitSelect(selected) {
+  const sel = h('select', {name:'unit', required:true}, S.data.units.map((u, i) => h('option', {value:u.id}, 'Unit ' + (i + 1) + ' · ' + u.title)));
+  if (selected && selected !== 'all') sel.value = selected;
+  return sel;
+}
+function fileSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function base64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Fail tidak dapat dibaca.'));
+    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+    reader.readAsDataURL(file);
+  });
+}
+function materialSheet() {
+  const request = reqId();
+  const EXT = ['ppt','pptx','pdf','doc','docx','txt'];
+  let mode = 'file', file = null;
+  const fileInput = h('input', {type:'file', accept:EXT.map(e => '.' + e).join(',')});
+  const chipBox = h('div');
+  const zone = h('label', {class:'dropzone'}, fileInput, h('span', {class:'ic-tile'}, icon('upload', 22)),
+    h('strong', {}, 'Seret fail ke sini atau klik untuk pilih'), h('small', {}, 'PPT, PPTX, PDF, DOC, DOCX atau TXT · maksimum 8 MB'));
+  function setFile(f) {
+    if (!f) return;
+    const ext = f.name.toLowerCase().split('.').pop();
+    if (!EXT.includes(ext)) return toast('Format fail tidak disokong. Gunakan PPT, PPTX, PDF, DOC, DOCX atau TXT.', 'error');
+    if (f.size > 8 * 1024 * 1024) return toast('Fail melebihi 8 MB. Muat naik ke Google Drive dan gunakan pilihan pautan.', 'error');
+    file = f; $('sheet').dataset.dirty = '1';
+    const title = form.elements.title;
+    if (!title.value.trim()) title.value = f.name.replace(/\.[^.]+$/, '').slice(0, 160);
+    zone.hidden = true;
+    chipBox.replaceChildren(h('div', {class:'file-chip'}, h('span', {class:'type-ic PowerPoint'}, icon('file', 19)),
+      h('div', {}, h('strong', {}, f.name), h('small', {}, fileSize(f.size))),
+      h('button', {type:'button', class:'icon-btn', 'aria-label':'Buang fail', onclick:() => { file = null; fileInput.value = ''; chipBox.replaceChildren(); zone.hidden = false; }}, icon('x'))));
+  }
+  fileInput.onchange = () => setFile(fileInput.files[0]);
+  ['dragenter','dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.remove('over'); }));
+  zone.addEventListener('drop', e => setFile(e.dataTransfer.files[0]));
+  const urlField = h('label', {class:'field', hidden:true}, 'Pautan HTTPS ke bahan',
+    h('input', {name:'url', type:'url', placeholder:'https://drive.google.com/…', maxlength:2000}), h('span', {class:'hint muted'}, 'Contoh: Google Slides, video YouTube atau laman rujukan.'));
+  const fileField = h('div', {class:'field'}, 'Fail daripada komputer', zone, chipBox);
+  const srcSeg = h('div', {class:'seg', role:'group', 'aria-label':'Sumber bahan'});
+  function setMode(m) {
+    mode = m; fileField.hidden = m !== 'file'; urlField.hidden = m !== 'url';
+    srcSeg.replaceChildren(...[['file', 'Muat naik fail', 'upload'], ['url', 'Guna pautan', 'link']].map(([k, l, ic]) =>
+      h('button', {type:'button', 'aria-pressed':String(mode === k), onclick:() => setMode(k)}, icon(ic, 15), l)));
+  }
+  const desc = h('textarea', {name:'description', maxlength:1000, rows:3, placeholder:'Hasil pembelajaran atau ringkasan kandungan (pilihan)'});
+  const counter = h('small', {class:'muted'}, '0 / 1000');
+  desc.addEventListener('input', () => { counter.textContent = desc.value.length + ' / 1000'; });
+  const submit = h('button', {type:'submit', class:'btn primary'}, icon('check'), h('span', {}, 'Simpan sebagai draf'));
+  const form = h('form', {class:'form', novalidate:true},
+    h('label', {class:'field'}, 'Unit', unitSelect(S.ui.mat.unit)),
+    h('div', {class:'field'}, 'Jenis bahan', radioCards('type', [['PowerPoint', 'PowerPoint', 'layers', 'Slaid kuliah'], ['Nota', 'Nota tambahan', 'file', 'PDF atau dokumen'], ['Pautan', 'Pautan', 'link', 'Laman atau video']], 'PowerPoint')),
+    h('label', {class:'field'}, 'Tajuk bahan', h('input', {name:'title', required:true, maxlength:160, placeholder:'Contoh: 10.1 Sistem Limfatik'})),
+    h('label', {class:'field'}, h('span', {class:'row', style:'justify-content:space-between'}, 'Penerangan', counter), desc),
+    h('div', {class:'field'}, 'Sumber', srcSeg), fileField, urlField,
+    h('p', {class:'note'}, icon('alert', 16), 'Bahan disimpan sebagai draf. Pelajar hanya melihatnya selepas anda menerbitkannya.'),
+    h('div', {class:'form-foot'}, h('button', {type:'button', class:'btn ghost', onclick:requestCloseSheet}, 'Batal'), submit));
+  setMode('file');
+  form.querySelectorAll('input[name=type]').forEach(r => r.addEventListener('change', () => { if (r.checked) setMode(r.value === 'Pautan' ? 'url' : mode); }));
+  form.onsubmit = e => {
+    e.preventDefault();
+    work(submit, async () => {
+      const title = form.elements.title.value.trim(), url = form.elements.url.value.trim();
+      if (!title) { form.elements.title.focus(); throw new Error('Masukkan tajuk bahan.'); }
+      if (mode === 'file' && !file) throw new Error('Pilih fail untuk dimuat naik, atau tukar kepada pautan.');
+      if (mode === 'url' && !/^https:\/\//i.test(url)) { form.elements.url.focus(); throw new Error('Masukkan pautan yang bermula dengan https://'); }
+      const payload = {unit:form.elements.unit.value, type:form.querySelector('input[name=type]:checked').value, title, description:desc.value,
+        url: mode === 'url' ? url : '', file: mode === 'file' ? {name:file.name, data:await base64(file)} : null, requestId:request};
+      await rpc('saveMaterial', payload);
+      closeSheet();
+      S.ui.mat.status = 'all';
+      await refresh('Draf disimpan. Kongsi akses Drive, kemudian hidupkan suis "Terbitkan".');
+    });
+  };
+  openSheet('Tambah bahan baharu', 'Slaid kuliah, nota tambahan atau pautan rujukan.', form);
+}
+
+/* ---- quizzes ---- */
+function adminQuizzes() {
+  const {d, rows} = adminCalc();
+  const byQuiz = new Map(), subs = new Map(), pend = new Map();
+  rows.forEach(r => r.attempts.forEach(a => {
+    subs.set(a.quiz, (subs.get(a.quiz) || 0) + 1);
+    if (isPending(a)) pend.set(a.quiz, (pend.get(a.quiz) || 0) + 1);
+    else if (Number(a.total) > 0) { if (!byQuiz.has(a.quiz)) byQuiz.set(a.quiz, []); byQuiz.get(a.quiz).push(pct(a)); }
+  }));
+  const act = rows.filter(r => r.on).length;
+  if (S.params.add) setTimeout(() => quizBuilder('quiz'), 60);
+  const list = d.quizzes.slice().sort((a, b) => unitIndex(a.unit) - unitIndex(b.unit));
+  return [pageHead('Urus ujian', 'Cipta ujian MCQ dan MEQ dengan menampal soalan sekaligus. MCQ dimarkah automatik; MEQ disemak oleh pensyarah. Pelajar hanya boleh menghantar sekali.', btn('Cipta ujian', 'plus', () => quizBuilder('quiz'), 'primary')),
+    list.length ? h('div', {class:'card-grid'}, list.map(q => {
+      const ps = byQuiz.get(q.id) || [], n = subs.get(q.id) || 0, pn = pend.get(q.id) || 0;
+      return h('article', {class:'aq-card'},
+        h('div', {class:'quiz-top'}, h('span', {class:'chip'}, unitLabel(q.unit)), h('div', {class:'row'}, draftDelete(q, 'quiz', n === 0), pubSwitch(q, 'quiz'))),
+        h('h3', {}, q.title), h('small', {}, qCountText(q) + ' · ' + unitTitle(q.unit)),
+        h('div', {class:'aq-stats'},
+          h('div', {}, h('strong', {}, n + (act ? ' / ' + act : '')), h('small', {}, 'penghantaran')),
+          h('div', {}, h('strong', {}, ps.length ? Math.round(mean(ps)) + '%' : '—'), h('small', {}, 'purata markah'))),
+        ps.length ? bar(Math.round(mean(ps)), gradeOf(Math.round(mean(ps)))) : null,
+        q.meq && n ? h('button', {type:'button', class:'btn sm ' + (pn ? 'accent' : 'ghost'), onclick:() => quizSubmissionsSheet(q)},
+          icon('file', 15), h('span', {}, pn ? 'Semak MEQ (' + pn + ')' : 'Lihat jawapan')) : null);
+    })) : empty('quiz', 'Belum ada ujian', 'Bina ujian pertama anda dengan menampal soalan. Ia disimpan sebagai draf sehingga anda menerbitkannya.', btn('Cipta ujian', 'plus', () => quizBuilder('quiz'), 'primary'))];
+}
+
+/* ---- penghurai tampalan soalan ---- */
+const NUM_START = /^\s*(?:soalan|question|q)?\s*(?:meq|mcq)?\s*(\d{1,3})\s*[.):]\s*(?=\S|$)/i;
+const SEP_LINE = /^\s*([-=_])\1{2,}\s*$/;
+const OPT_LINE = /^\s*(\*?)\s*\(?([A-Da-d])[.)]\s*(.*)$/;
+const ANS_LINE = /^\s*(?:jawapan|jwpn|ans(?:wer)?|kunci)(?:\s+betul)?\s*[:=\-]?\s*\(?([A-Da-d])\)?(?![A-Za-z]).*$/i;
+const LABEL_LINE = /^\s*(?:jawapan|jwpn|ans(?:wer)?|skema|kunci|scheme)\s*[:=]\s*(.*)$/i;
+const PART_LINE = /^\s*(?:\(([a-z]|[ivx]{2,4})\)|([a-z]|[ivx]{2,4})[.)])\s+(.*)$/i;
+const MEQ_TAG = /^\s*(?:\[\s*MEQ\s*\]|MEQ\b)\s*[:.\-–]?\s*/i;
+const MCQ_TAG = /^\s*(?:\[\s*MCQ\s*\]|MCQ\b)\s*[:.\-–]?\s*/i;
+const MARKS_END = /(?:[(\[]\s*(\d+(?:[.,]\d+)?)\s*(?:markah|marks?|mks|m)\s*[)\]]|\[\s*(\d+(?:[.,]\d+)?)\s*\])\s*$/i;
+const BULLET = /^\s*[*•\-–]\s+/;
+const BULK_EXAMPLE = [
+  '1. Organ manakah yang menghasilkan insulin?',
+  'A. Hati',
+  'B. Pankreas',
+  'C. Buah pinggang',
+  'D. Limpa',
+  'Jawapan: B',
+  '',
+  '2. Yang manakah ialah fungsi utama sistem limfatik?',
+  'A. Mengepam darah',
+  '*B. Mengalirkan semula cecair tisu dan membantu imuniti',
+  'C. Menghasilkan hormon',
+  'D. Menyerap lemak sahaja',
+  '',
+  'Soalan MEQ 3: Hormon dan Glukosa Darah',
+  'Seorang pesakit lelaki berumur 45 tahun mengadu sering dahaga dan kerap kencing.',
+  '* (a) Namakan hormon yang terlibat dalam keadaan ini. (2 markah)',
+  'Jawapan: Insulin',
+  '* (b) Terangkan fungsi hormon tersebut.',
+  '   * (i) Kesan pada penyerapan glukosa. (2 markah)',
+  '   * (ii) Kesan pada paras glukosa darah. (1 markah)',
+  'Jawapan: Merendahkan paras glukosa darah dengan menggalakkan penyerapan glukosa ke dalam sel.'
+].join('\n');
+
+function parseBulk(text) {
+  const raw = String(text || '').replace(/\r/g, '').replace(/ /g, ' ').replace(/\*\*/g, '').split('\n');
+  let blocks = [];
+  if (raw.some(l => SEP_LINE.test(l))) {
+    let cur = [];
+    raw.forEach(l => { if (SEP_LINE.test(l)) { blocks.push(cur); cur = []; } else cur.push(l); });
+    blocks.push(cur);
+  } else if (raw.some(l => NUM_START.test(l))) {
+    let cur = null, expect = null;
+    raw.forEach(l => {
+      const m = l.match(NUM_START);
+      if (m && (expect === null || Number(m[1]) === expect)) { cur = [l]; blocks.push(cur); expect = Number(m[1]) + 1; }
+      else if (cur) cur.push(l);
+    });
+  } else {
+    let cur = [];
+    raw.forEach(l => { if (!l.trim()) { if (cur.length) blocks.push(cur); cur = []; } else cur.push(l); });
+    if (cur.length) blocks.push(cur);
+  }
+  return blocks.filter(b => b.some(l => l.trim())).map(parseBlock);
+}
+function parseBlock(lines) {
+  const idx = lines.findIndex(l => l.trim());
+  const first = lines[idx];
+  const np = first.match(NUM_START);
+  let head = first.replace(NUM_START, '');
+  let type = 'mcq';
+  if (np && /meq/i.test(np[0])) type = 'meq';
+  if (MEQ_TAG.test(head)) { type = 'meq'; head = head.replace(MEQ_TAG, ''); }
+  else if (MCQ_TAG.test(head)) head = head.replace(MCQ_TAG, '');
+  const body = [head].concat(lines.slice(idx + 1));
+  return type === 'meq' ? parseMeq(body) : parseMcq(body);
+}
+function parseMcq(body) {
+  const errors = [], stem = [], opts = {};
+  let cur = 'stem', answer = null, star = null;
+  body.forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    const a = t.match(ANS_LINE);
+    if (a) {
+      if (answer !== null) errors.push('Jawapan ditulis lebih sekali.');
+      answer = 'ABCD'.indexOf(a[1].toUpperCase());
+      cur = 'done';
+      return;
+    }
+    const o = cur === 'done' ? null : t.match(OPT_LINE);
+    if (o) {
+      const L = o[2].toUpperCase();
+      if (opts[L] !== undefined) { errors.push('Pilihan ' + L + ' berulang. Semak nombor soalan atau letak --- antara soalan.'); return; }
+      opts[L] = o[3].trim();
+      if (o[1]) star = 'ABCD'.indexOf(L);
+      cur = L;
+      return;
+    }
+    if (cur === 'stem') stem.push(t);
+    else if (cur === 'done') errors.push('Teks selepas jawapan tidak dikenali: "' + t.slice(0, 40) + '"');
+    else opts[cur] = (opts[cur] + ' ' + t).trim();
+  });
+  if (answer === null && star !== null) answer = star;
+  const options = ['A', 'B', 'C', 'D'].map(L => opts[L] || '');
+  const text = stem.join('\n');
+  if (!text) errors.push('Teks soalan kosong.');
+  if (!Object.keys(opts).length) errors.push('Tiada pilihan jawapan. Jika ini soalan MEQ, tulis MEQ selepas nombor (contoh: Soalan MEQ 1:).');
+  else options.forEach((o, i) => { if (!o) errors.push('Pilihan ' + 'ABCD'[i] + ' tiada atau kosong.'); });
+  if (answer === null || answer < 0) errors.push('Jawapan betul tidak dinyatakan (tulis "Jawapan: B" atau letak * pada pilihan betul).');
+  const filled = options.filter(Boolean);
+  if (new Set(filled.map(o => o.toLowerCase())).size !== filled.length) errors.push('Pilihan jawapan mesti berbeza.');
+  if (text.length > 500) errors.push('Soalan melebihi 500 aksara.');
+  if (options.some(o => o.length > 200)) errors.push('Ada pilihan melebihi 200 aksara.');
+  return {type:'mcq', text, options, answer: answer === null ? -1 : answer, errors, warnings:[]};
+}
+const ROMAN = /^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/;
+const ROMAN_AS_LETTER = {i:'h', v:'u', x:'w'};
+function parseMeq(body) {
+  const stem = [], parts = [];
+  let cur = 'stem';
+  const last = () => parts[parts.length - 1];
+  const newPart = (text, label) => ({text, label, subs:[], marks:null, auto:false, answer:''});
+  body.forEach(line => {
+    const t = line.replace(BULLET, '').trim();
+    if (!t) return;
+    const lab = t.match(LABEL_LINE);
+    if (lab) {
+      if (!parts.length) parts.push(newPart(null, ''));
+      last().answer += (last().answer ? '\n' : '') + lab[1].trim();
+      cur = 'ans';
+      return;
+    }
+    const p = t.match(PART_LINE);
+    if (p) {
+      const label = (p[1] || p[2]).toLowerCase();
+      const prevLabel = parts.length ? last().label : '';
+      const isSub = ROMAN.test(label) && parts.length && prevLabel && ROMAN_AS_LETTER[label] !== prevLabel;
+      if (isSub && cur === 'ans') { last().answer += '\n(' + label + ') ' + p[3].trim(); return; }
+      if (isSub) { last().subs.push('(' + label + ') ' + p[3].trim()); cur = 'sub'; return; }
+      if (parts.length && parts[0].text === null) { parts[0].text = stem.join('\n'); stem.length = 0; }
+      parts.push(newPart(p[3].trim(), label));
+      cur = 'part';
+      return;
+    }
+    if (cur === 'stem') stem.push(t);
+    else if (cur === 'part') last().text = (last().text + ' ' + t).trim();
+    else if (cur === 'sub') last().subs[last().subs.length - 1] += ' ' + t;
+    else last().answer += (last().answer ? '\n' : '') + t;
+  });
+  if (!parts.length) parts.push(newPart(null, ''));
+  if (parts[0].text === null) { parts[0].text = stem.join('\n'); stem.length = 0; }
+  parts.forEach(pt => {
+    const m = pt.text.match(MARKS_END);
+    if (m) { pt.marks = Number((m[1] || m[2]).replace(',', '.')); pt.text = pt.text.replace(MARKS_END, '').trim(); }
+    let sub = 0;
+    pt.subs = pt.subs.map(s => {
+      const k = s.match(MARKS_END);
+      if (!k) return s;
+      sub += Number((k[1] || k[2]).replace(',', '.'));
+      return s.replace(MARKS_END, '').trim();
+    });
+    if (pt.marks === null && sub > 0) pt.marks = sub;
+    if (pt.marks === null) { pt.marks = 1; pt.auto = true; }
+    if (pt.subs.length) pt.text = [pt.text].concat(pt.subs).join('\n');
+    delete pt.subs;
+  });
+  const q = {type:'meq', text: stem.join('\n'), parts, errors:[], warnings:[]};
+  validateMeq(q);
+  return q;
+}
+function validateMeq(q) {
+  const errors = [], warnings = [];
+  q.parts.forEach((pt, i) => {
+    const label = q.parts.length > 1 ? 'Bahagian ' + (i + 1) + ': ' : '';
+    if (!pt.text) errors.push(label + 'teks soalan kosong.');
+    if (!(pt.marks > 0 && pt.marks <= 50 && Number.isInteger(pt.marks * 2))) errors.push(label + 'markah mesti gandaan 0.5 antara 0.5 dan 50.');
+    else if (pt.auto) warnings.push(label + 'markah tiada dalam teks (guna markah lalai). Ubah di bawah jika perlu.');
+    if (!pt.answer) warnings.push(label + 'tiada skema jawapan (boleh diisi di bawah).');
+    if (pt.text.length > 600) errors.push(label + 'soalan melebihi 600 aksara.');
+    if (pt.answer.length > 3000) errors.push(label + 'skema melebihi 3000 aksara.');
+  });
+  if (q.parts.length > 10) errors.push('Maksimum 10 bahagian bagi satu soalan MEQ.');
+  if (q.text.length > 1500) errors.push('Senario melebihi 1500 aksara.');
+  q.errors = errors; q.warnings = warnings;
+}
+const meqTotal = q => q.parts.reduce((s, p) => s + (Number(p.marks) || 0), 0);
+function previewCard(q, i, onChange) {
+  const msgs = h('div');
+  const card = h('article', {class:'pv'});
+  const paint = () => {
+    card.classList.toggle('bad', q.errors.length > 0);
+    msgs.replaceChildren(...q.errors.map(e => h('div', {class:'pv-msg'}, '✕ ' + e)), ...q.warnings.map(e => h('div', {class:'pv-warn'}, '! ' + e)));
+  };
+  const total = h('span', {class:'tag muted'}, q.type === 'meq' ? meqTotal(q) + ' markah' : '1 markah');
+  card.append(h('div', {class:'pv-head'}, h('span', {class:'tag ' + (q.type === 'meq' ? 'sky' : 'accent')}, (i + 1) + ' · ' + q.type.toUpperCase()), total),
+    q.text ? h('div', {class:'pv-text'}, q.text) : (q.type === 'mcq' ? h('div', {class:'pv-text'}, '(tiada teks soalan)') : null));
+  if (q.type === 'mcq') {
+    card.append(h('ul', {class:'pv-opts'}, q.options.map((o, k) => h('li', {class: q.answer === k ? 'ok' : null}, h('b', {}, LETTERS[k] + '.'), h('span', {}, (o || '—') + (q.answer === k ? '  ✓' : ''))))));
+  } else {
+    q.parts.forEach((p, j) => {
+      const marks = h('input', {type:'number', min:0.5, max:50, step:0.5, value:String(p.marks), 'aria-label':'Markah bahagian ' + (j + 1), style:'width:84px'});
+      const scheme = h('textarea', {rows:2, maxlength:3000, placeholder:'Skema jawapan (pilihan)', 'aria-label':'Skema bahagian ' + (j + 1)});
+      scheme.value = p.answer;
+      marks.addEventListener('input', () => { p.marks = Number(marks.value); p.auto = false; validateMeq(q); total.textContent = meqTotal(q) + ' markah'; paint(); onChange(); });
+      scheme.addEventListener('input', () => { p.answer = scheme.value.trim(); validateMeq(q); paint(); onChange(); });
+      card.append(h('div', {class:'pv-part'},
+        h('div', {class:'meq-q'}, h('span', {class:'tag sky'}, '(' + String.fromCharCode(97 + j) + ')'), h('span', {}, p.text)),
+        h('label', {class:'row'}, h('small', {}, 'Markah'), marks), scheme));
+    });
+  }
+  card.append(msgs);
+  paint();
+  return card;
+}
+
+function quizBuilder(kind) {
+  const isP = kind === 'practice';
+  const request = reqId();
+  let mode = 'paste', parsed = [], seq = 0;
+  const submit = h('button', {type:'submit', class:'btn primary'}, icon('check'), h('span', {}, isP ? 'Simpan draf latihan' : 'Simpan draf ujian'));
+  function syncSubmit() { submit.disabled = mode === 'paste' && (!parsed.length || parsed.length > 50 || parsed.some(q => q.errors.length)); }
+
+  /* --- tab 1: tampal serentak --- */
+  const ta = h('textarea', {rows:12, placeholder:'Tampal semua soalan di sini. Buka "Format tampalan" di bawah untuk contoh.',
+    style:'font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86rem', 'aria-label':'Soalan untuk ditampal'});
+  const sum = h('div', {class:'paste-sum'});
+  const prev = h('div', {class:'pv-list'});
+  const defInput = h('input', {type:'number', min:0.5, max:50, step:0.5, value:'1', style:'width:90px', 'aria-label':'Markah lalai bahagian MEQ'});
+  function renderSummary() {
+    const mcq = parsed.filter(q => q.type === 'mcq').length, meq = parsed.length - mcq;
+    const marks = parsed.reduce((s, q) => s + (q.type === 'meq' ? meqTotal(q) : 1), 0);
+    const bad = parsed.filter(q => q.errors.length).length;
+    sum.replaceChildren(...(parsed.length ? [
+      h('span', {class:'tag ok'}, parsed.length + ' soalan'), h('span', {class:'tag accent'}, mcq + ' MCQ'), h('span', {class:'tag sky'}, meq + ' MEQ'),
+      h('span', {class:'tag muted'}, marks + ' markah penuh'),
+      bad ? h('span', {class:'tag danger'}, bad + ' soalan perlu dibetulkan') : null,
+      parsed.length > 50 ? h('span', {class:'tag danger'}, 'Melebihi 50 soalan') : null].filter(Boolean) : []));
+    syncSubmit();
+  }
+  function renderPreview() {
+    renderSummary();
+    prev.replaceChildren(...parsed.map((q, i) => previewCard(q, i, renderSummary)));
+  }
+  function reparse() {
+    parsed = ta.value.trim() ? parseBulk(ta.value) : [];
+    const def = Number(defInput.value) || 1;
+    parsed.forEach(q => { if (q.type === 'meq') { q.parts.forEach(p => { if (p.auto) p.marks = def; }); validateMeq(q); } });
+    renderPreview();
+  }
+  ta.addEventListener('input', reparse);
+  defInput.addEventListener('change', reparse);
+  const guide = h('details', {class:'guide'}, h('summary', {}, 'Format tampalan'),
+    h('ul', {class:'rules', style:'margin-top:.6rem'},
+      h('li', {}, 'Mulakan setiap soalan dengan nombor (1. 2. 3.) atau pisahkan dengan baris ---. Guna --- jika skema jawapan anda mengandungi senarai bernombor.'),
+      h('li', {}, 'MCQ: teks soalan, pilihan A–D (satu baris setiap pilihan), kemudian baris Jawapan: B. Boleh juga letak * di depan pilihan yang betul.'),
+      h('li', {}, 'MEQ: tulis Soalan MEQ 1: Tajuk (atau 1. [MEQ]). Letak senario, kemudian bahagian (a) (b) (c), boleh dengan bullet *. Sub-bahagian (i) (ii) (iii) dimasukkan ke dalam bahagian induk. Markah ditulis dalam kurungan seperti (3 markah), atau diisi dalam pratonton. Skema bermula dengan Jawapan:.'),
+      h('li', {}, 'MCQ dan MEQ boleh dicampur dalam satu tampalan. Setiap MCQ bernilai 1 markah.')),
+    h('pre', {}, BULK_EXAMPLE));
+  const pastePane = h('div', {class:'form'},
+    h('div', {class:'row'},
+      btn('Muatkan contoh', 'sparkle', () => { ta.value = BULK_EXAMPLE; ta.dispatchEvent(new Event('input')); }, 'ghost sm'),
+      btn('Kosongkan', 'x', () => { ta.value = ''; ta.dispatchEvent(new Event('input')); }, 'ghost sm')),
+    h('label', {class:'field'}, 'Markah lalai bagi bahagian MEQ yang tiada markah dalam teks', defInput), ta, guide, sum, prev);
+
+  /* --- tab 2: satu persatu (MCQ) --- */
+  const list = h('div', {class:'qb-list'});
+  const counter = h('span', {class:'count'});
+  const addBtn = btn('Tambah soalan', 'plus', () => addQ(true), 'ghost');
+  function addQ(focus) {
+    if (list.children.length >= 50) return;
+    const name = 'correct-' + (seq++);
+    const card = h('fieldset', {class:'qb-q'}, h('legend', {class:'sr-only'}, 'Soalan'),
+      h('div', {class:'qb-head'}, h('span', {class:'qb-no'}), h('button', {type:'button', class:'icon-btn', 'aria-label':'Buang soalan', title:'Buang soalan', onclick:() => { card.remove(); renum(); }}, icon('x', 16))),
+      h('textarea', {name:'text', maxlength:500, rows:2, 'aria-label':'Teks soalan', placeholder:'Tulis soalan di sini…'}),
+      h('div', {class:'qb-opts'}, LETTERS.map((L, i) => h('div', {class:'qb-opt'},
+        h('label', {class:'qb-correct', title:'Tandakan ' + L + ' sebagai jawapan betul'}, h('input', {type:'radio', name, value:i, 'aria-label':'Jawapan betul ' + L}), h('span', {}, L)),
+        h('input', {name:'option', maxlength:200, placeholder:'Pilihan ' + L, 'aria-label':'Pilihan ' + L})))),
+      h('small', {class:'hint muted'}, 'Klik huruf untuk menandakan jawapan betul (bertukar hijau).'));
+    card.addEventListener('input', () => card.classList.remove('invalid'));
+    card.addEventListener('change', () => card.classList.remove('invalid'));
+    list.append(card); renum();
+    if (focus) { card.querySelector('textarea').focus(); card.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  }
+  function renum() {
+    Array.from(list.children).forEach((c, i) => {
+      c.querySelector('.qb-no').textContent = 'Soalan ' + (i + 1);
+      c.querySelector('legend').textContent = 'Soalan ' + (i + 1);
+      c.querySelector('.qb-head .icon-btn').disabled = list.children.length === 1;
+    });
+    counter.textContent = list.children.length + ' / 50';
+    addBtn.disabled = list.children.length >= 50;
+  }
+  addQ(false);
+  const manualPane = h('div', {class:'form'},
+    h('p', {class:'note'}, icon('alert', 16), 'Kaedah ini untuk MCQ sahaja. Gunakan tab "Tampal serentak" untuk soalan MEQ.'),
+    h('div', {class:'block-head', style:'margin:0'}, h('h2', {style:'font-size:1rem'}, 'Soalan'), counter), list, h('div', {}, addBtn));
+
+  const title = h('input', {name:'title', maxlength:160, placeholder: isP ? 'Contoh: Latihan Unit 10 · Sistem Limfatik' : 'Contoh: Kuiz Unit 10 · Sistem Limfatik'});
+  const unitSel = unitSelect();
+  const seg = h('div', {class:'seg', role:'group', 'aria-label':'Kaedah memasukkan soalan'});
+  function setMode(m) {
+    mode = m; pastePane.hidden = m !== 'paste'; manualPane.hidden = m !== 'manual';
+    seg.replaceChildren(...[['paste', 'Tampal serentak', 'copy'], ['manual', 'Satu persatu (MCQ)', 'plus']].map(([k, l, ic]) =>
+      h('button', {type:'button', 'aria-pressed':String(mode === k), onclick:() => setMode(k)}, icon(ic, 15), l)));
+    syncSubmit();
+  }
+  const form = h('form', {class:'form', novalidate:true},
+    h('div', {class:'two even', style:'gap:.8rem'}, h('label', {class:'field'}, 'Unit', unitSel), h('label', {class:'field'}, isP ? 'Tajuk latihan' : 'Tajuk ujian', title)),
+    h('div', {class:'field'}, 'Cara memasukkan soalan', seg),
+    pastePane, manualPane,
+    h('div', {class:'form-foot'}, h('button', {type:'button', class:'btn ghost', onclick:requestCloseSheet}, 'Batal'), submit));
+  setMode('paste');
+  form.onsubmit = e => {
+    e.preventDefault();
+    work(submit, async () => {
+      if (!title.value.trim()) { title.focus(); throw new Error(isP ? 'Masukkan tajuk latihan.' : 'Masukkan tajuk ujian.'); }
+      let items;
+      if (mode === 'paste') {
+        if (!parsed.length) throw new Error('Tampal sekurang-kurangnya satu soalan.');
+        const bad = parsed.findIndex(q => q.errors.length);
+        if (bad >= 0) throw new Error('Soalan ' + (bad + 1) + ': ' + parsed[bad].errors[0]);
+        items = parsed.map(q => q.type === 'meq'
+          ? {type:'meq', text:q.text, parts:q.parts.map(p => ({text:p.text, marks:p.marks, answer:p.answer}))}
+          : {type:'mcq', text:q.text, options:q.options, answer:q.answer});
+      } else {
+        items = Array.from(list.children).map((c, i) => {
+          const text = c.querySelector('[name=text]').value.trim();
+          const options = Array.from(c.querySelectorAll('[name=option]')).map(x => x.value.trim());
+          const checked = c.querySelector('input[type=radio]:checked');
+          const fail = msg => { c.classList.add('invalid'); c.scrollIntoView({behavior:'smooth', block:'center'}); return new Error('Soalan ' + (i + 1) + ': ' + msg); };
+          if (!text) throw fail('masukkan teks soalan.');
+          if (options.some(o => !o)) throw fail('lengkapkan keempat-empat pilihan.');
+          if (new Set(options.map(o => o.toLowerCase())).size !== 4) throw fail('setiap pilihan mesti berbeza.');
+          if (!checked) throw fail('klik huruf jawapan yang betul.');
+          return {type:'mcq', text, options, answer:Number(checked.value)};
+        });
+      }
+      await rpc(isP ? 'savePractice' : 'saveQuiz', {unit:unitSel.value, title:title.value.trim(), questions:items, requestId:request});
+      closeSheet();
+      await refresh(isP ? 'Draf latihan disimpan. Hidupkan suis untuk membukanya kepada pelajar.' : 'Draf ujian disimpan. Hidupkan suis untuk membukanya kepada pelajar.');
+    });
+  };
+  openSheet(isP ? 'Cipta latihan baharu' : 'Cipta ujian baharu', 'Tampal soalan MCQ dan MEQ sekaligus, atau masukkan MCQ satu persatu.', form, true);
+}
+
+/* ---- semakan MEQ oleh pentadbir ---- */
+function quizSubmissionsSheet(q) {
+  const {rows} = adminCalc();
+  const items = rows.flatMap(r => r.attempts.filter(a => a.quiz === q.id).map(a => ({r, a})))
+    .sort((x, y) => (isPending(y.a) - isPending(x.a)) || String(y.a.date).localeCompare(String(x.a.date)));
+  const content = items.length ? h('section', {class:'panel flush'}, items.map(({r, a}) =>
+    h('div', {class:'list-row'}, h('span', {class:'avatar sm soft'}, initials(r.name)),
+      h('div', {class:'lr-main'}, h('strong', {}, r.name), h('small', {}, r.id + ' · ' + fmtDate(a.date))),
+      isPending(a) ? h('span', {class:'tag warn'}, 'Perlu disemak')
+        : Number(a.total) > 0 ? h('span', {class:'tag ' + (pct(a) >= 80 ? 'ok' : pct(a) >= 50 ? 'warn' : 'danger')}, a.score + '/' + a.total + ' · ' + pct(a) + '%') : h('span', {class:'tag muted'}, '—'),
+      h('button', {type:'button', class:'btn ghost sm', onclick:() => attemptSheet('quiz', a, () => quizSubmissionsSheet(q))}, h('span', {}, isPending(a) ? 'Semak' : 'Lihat')))))
+    : empty('file', 'Belum ada penghantaran', 'Penghantaran pelajar akan muncul di sini.');
+  openSheet(q.title, 'Penghantaran ujian · ' + qCountText(q), content, true);
+}
+function attemptSheet(kind, a, back) {
+  return work(null, async () => {
+    const d = await rpc('attemptDetail', {kind, row:a.row, student:a.student});
+    openAttempt(d, a, back);
+  });
+}
+function openAttempt(d, a, back) {
+  const editable = d.kind === 'quiz' && d.questions.some(q => q.type === 'meq');
+  const inputs = [];
+  const items = d.questions.map((q, i) => {
+    if (q.type === 'meq') {
+      return h('article', {class:'panel', style:'display:grid;gap:.7rem'},
+        h('div', {class:'row'}, h('span', {class:'tag sky'}, 'Soalan ' + (i + 1) + ' · MEQ')),
+        q.text ? h('p', {style:'color:var(--ink);white-space:pre-line;font-weight:600'}, q.text) : null,
+        q.parts.map((p, j) => {
+          const given = String((d.answers[i] || [])[j] || '').trim();
+          const prevMark = Array.isArray(d.marks && d.marks[i]) ? d.marks[i][j] : null;
+          const inp = h('input', {type:'number', min:0, max:p.marks, step:0.5, value: prevMark === null || prevMark === undefined ? '' : String(prevMark), 'aria-label':'Markah bahagian ' + (j + 1), style:'width:96px'});
+          inputs.push({i, j, inp, max:p.marks});
+          return h('div', {class:'pv-part'},
+            h('div', {class:'meq-q'}, h('span', {class:'tag sky'}, '(' + String.fromCharCode(97 + j) + ')'), h('span', {}, p.text), h('span', {class:'tag muted'}, p.marks + ' markah')),
+            h('div', {}, h('small', {}, 'Jawapan pelajar'), h('p', {class:'ans-student'}, given || '(kosong)')),
+            p.answer ? h('div', {}, h('small', {}, 'Skema jawapan'), h('p', {class:'pv-ans'}, p.answer)) : null,
+            editable ? h('label', {class:'row'}, h('small', {}, 'Markah diberi (0–' + p.marks + ')'), inp) : null);
+        }));
+    }
+    const chosen = d.answers[i], ok = chosen === q.answer;
+    return h('article', {class:'panel', style:'display:grid;gap:.4rem'},
+      h('div', {class:'row'}, h('span', {class:'tag ' + (ok ? 'ok' : 'danger')}, ok ? 'Betul' : 'Salah'), h('strong', {}, (i + 1) + '. ' + q.text)),
+      h('p', {}, 'Dijawab: ' + (LETTERS[chosen] ? LETTERS[chosen] + '. ' + q.options[chosen] : '—')),
+      ok ? null : h('p', {style:'color:var(--good);font-weight:700'}, 'Betul: ' + LETTERS[q.answer] + '. ' + q.options[q.answer]));
+  });
+  const save = h('button', {type:'submit', class:'btn primary'}, icon('check'), h('span', {}, 'Simpan markah'));
+  const form = h('form', {class:'form', novalidate:true},
+    h('div', {class:'row'}, h('span', {class:'tag ' + (d.status === 'pending' ? 'warn' : 'ok')}, d.status === 'pending' ? 'Menunggu semakan' : (d.kind === 'quiz' ? 'Telah dimarkah' : 'Rekod latihan')),
+      Number(d.total) > 0 ? h('span', {class:'tag muted'}, 'Markah semasa: ' + d.score + ' / ' + d.total) : null,
+      h('span', {class:'tag muted'}, fmtDate(d.date))),
+    items,
+    h('div', {class:'form-foot'},
+      btn('Kembali', 'back', () => back ? back() : closeSheet(), 'ghost'),
+      editable ? save : null));
+  form.onsubmit = e => {
+    e.preventDefault();
+    if (!editable) return;
+    work(save, async () => {
+      const marks = d.questions.map(q => q.type === 'meq' ? q.parts.map(() => 0) : null);
+      inputs.forEach(({i, j, inp, max}) => {
+        const raw = inp.value.trim();
+        if (raw === '') { inp.focus(); throw new Error('Isi markah bagi semua bahagian MEQ (masukkan 0 jika salah).'); }
+        const v = Number(raw);
+        if (!(v >= 0 && v <= max) || !Number.isInteger(v * 2)) { inp.focus(); throw new Error('Markah mesti antara 0 dan ' + max + ' (gandaan 0.5).'); }
+        marks[i][j] = v;
+      });
+      await rpc('markAttempt', {kind:'quiz', row:a.row, student:a.student, marks});
+      closeSheet();
+      await refresh('Markah disimpan.');
+      if (back) back();
+    });
+  };
+  openSheet(d.title, d.student + ' · ' + d.studentId, form, true);
+}
+
+/* ---- latihan: admin ---- */
+function practiceBreakdown(list, r) {
+  const g = new Map();
+  list.forEach(a => { if (!g.has(a.practice)) g.set(a.practice, []); g.get(a.practice).push(a); });
+  return h('div', {}, [...g].map(([id, arr]) => {
+    const meta = S.data.practices.find(p => p.id === id) || {};
+    const scoredArr = arr.filter(a => Number(a.total) > 0);
+    const best = scoredArr.length ? Math.max(...scoredArr.map(pct)) : null;
+    return h('div', {class:'list-row', style:'padding:.7rem 0'},
+      h('div', {class:'lr-main'}, h('strong', {}, practiceTitle(id)), h('small', {}, arr.length + ' percubaan · terkini ' + fmtDate(newest(arr)[0].date))),
+      best === null ? h('span', {class:'tag muted'}, 'Esei') : h('span', {class:'tag ' + (best >= 80 ? 'ok' : best >= 50 ? 'warn' : 'danger')}, 'Terbaik ' + best + '%'),
+      meta.meq ? h('button', {type:'button', class:'btn ghost sm', onclick:() => attemptSheet('practice', newest(arr)[0], () => studentDetail(freshStudent(r.id)))}, h('span', {}, 'Lihat jawapan')) : null);
+  }));
+}
+
+function adminPractice() {
+  const {d, rows} = adminCalc();
+  const ui = S.ui.prac;
+  const active = rows.filter(r => r.on).length;
+  const pubN = d.practices.filter(isActive).length;
+  const all = rows.flatMap(r => r.pr);
+  const byP = new Map();
+  all.forEach(a => { if (!byP.has(a.practice)) byP.set(a.practice, []); byP.get(a.practice).push(a); });
+  if (S.params.add) setTimeout(() => quizBuilder('practice'), 60);
+  const list = d.practices.slice().sort((a, b) => unitIndex(a.unit) - unitIndex(b.unit));
+  const cards = list.length ? h('div', {class:'card-grid'}, list.map(p => {
+    const arr = byP.get(p.id) || [];
+    const who = new Set(arr.map(a => a.student)).size;
+    const avgP = arr.length ? Math.round(mean(arr.map(pct))) : null;
+    return h('article', {class:'aq-card'},
+      h('div', {class:'quiz-top'}, h('span', {class:'chip'}, unitLabel(p.unit)), h('div', {class:'row'}, draftDelete(p, 'practice', arr.length === 0), pubSwitch(p, 'practice'))),
+      h('h3', {}, p.title), h('small', {}, qCountText(p) + ' · ' + unitTitle(p.unit)),
+      h('div', {class:'aq-stats'},
+        h('div', {}, h('strong', {}, arr.length), h('small', {}, 'percubaan')),
+        h('div', {}, h('strong', {}, who + (active ? ' / ' + active : '')), h('small', {}, 'pelajar'))),
+      avgP !== null ? bar(avgP, gradeOf(avgP)) : null,
+      h('small', {}, avgP !== null ? 'Purata markah ' + avgP + '%' : 'Belum ada percubaan'));
+  })) : empty('sparkle', 'Belum ada latihan', 'Cipta latihan pertama. Ia disimpan sebagai draf sehingga anda menerbitkannya.', btn('Cipta latihan', 'plus', () => quizBuilder('practice'), 'primary'));
+
+  const tbody = h('tbody');
+  const search = h('input', {type:'search', placeholder:'Cari nama atau no. matriks', value:ui.q, 'aria-label':'Cari pelajar'});
+  function fill() {
+    const q = ui.q.trim().toLowerCase();
+    const items = rows.filter(r => (r.name + ' ' + r.id).toLowerCase().includes(q)).sort((a, b) => b.pst.n - a.pst.n || a.name.localeCompare(b.name));
+    tbody.replaceChildren(...(items.length ? items.map(r => {
+      const last = r.pr.reduce((m, a) => a.date > m ? a.date : m, '');
+      return h('tr', {class:'clickable', tabindex:'0', onclick:() => studentDetail(r),
+        onkeydown:e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); studentDetail(r); } }},
+        h('td', {}, h('div', {class:'who'}, h('span', {class:'avatar sm soft'}, initials(r.name)), h('div', {}, h('strong', {}, r.name), h('small', {}, r.id)))),
+        h('td', {}, h('strong', {}, r.pst.n)),
+        h('td', {}, r.pst.unique + ' / ' + pubN),
+        h('td', {}, r.pst.avg === null ? '—' : r.pst.avg + '%'),
+        h('td', {}, r.pst.best === null ? '—' : r.pst.best + '%'),
+        h('td', {}, levelTag(r.pst.level)),
+        h('td', {class:'nowrap'}, last ? ago(last) : 'Belum'));
+    }) : [h('tr', {}, h('td', {colspan:7}, h('p', {style:'text-align:center;padding:1.2rem'}, 'Tiada pelajar sepadan.')))]));
+  }
+  search.addEventListener('input', () => { ui.q = search.value; fill(); });
+  fill();
+  const avgAll = all.length ? Math.round(mean(all.map(pct))) : null;
+  return [pageHead('Urus latihan', 'Cipta latihan objektif yang boleh diulang pelajar. Setiap percubaan direkodkan untuk pemantauan.', btn('Cipta latihan', 'plus', () => quizBuilder('practice'), 'primary')),
+    stats([['Jumlah percubaan', all.length, 'sparkle'], ['Pelajar terlibat', rows.filter(r => r.pr.length).length + ' / ' + active, 'users'],
+      ['Purata markah', avgAll === null ? '—' : avgAll + '%', 'chart'], ['Latihan diterbitkan', pubN + ' / ' + d.practices.length, 'layers']]),
+    block('Senarai latihan', list.length, cards),
+    block('Pencapaian latihan pelajar', rows.length, h('div', {style:'display:grid;gap:.8rem'},
+      h('div', {class:'toolbar'}, h('div', {class:'search-box'}, icon('search', 17), search)),
+      h('section', {class:'panel flush'}, h('div', {class:'table-wrap'}, h('table', {},
+        h('thead', {}, h('tr', {}, ['Pelajar', 'Jumlah latihan', 'Latihan berbeza', 'Purata', 'Terbaik', 'Tahap', 'Terakhir'].map(t => h('th', {scope:'col'}, t)))), tbody))))),
+    h('p', {class:'note'}, icon('alert', 16), 'Tahap dikira daripada purata markah percubaan terkini bagi setiap latihan: Cemerlang ≥ 80%, Baik ≥ 60%, Sederhana ≥ 40%, Perlu bimbingan < 40%.')];
+}
+
+/* ---- students ---- */
+function adminStudents() {
+  const {rows} = adminCalc();
+  const ui = S.ui.stu;
+  const tbody = h('tbody');
+  const total = h('span', {class:'count'});
+  function fill() {
+    const q = ui.q.trim().toLowerCase();
+    const list = rows.filter(r => (r.name + ' ' + r.id + ' ' + r.ic).toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name));
+    total.textContent = list.length;
+    tbody.replaceChildren(...(list.length ? list.map(r => h('tr', {},
+      h('td', {}, h('div', {class:'who'}, h('span', {class:'avatar sm soft'}, initials(r.name)), h('strong', {}, r.name))),
+      h('td', {class:'nowrap'}, r.id),
+      h('td', {class:'nowrap'}, r.ic || h('span', {class:'tag warn'}, 'Belum direkod')),
+      h('td', {}, studentSwitch(r)),
+      h('td', {class:'nowrap'}, r.logins ? r.logins + ' kali' : h('span', {class:'tag muted'}, 'Belum')),
+      h('td', {class:'nowrap'}, ago(r.lastActivity)),
+      h('td', {}, h('button', {type:'button', class:'btn ghost sm', onclick:() => editStudentSheet(r)}, icon('key', 15), h('span', {}, 'Edit')))))
+      : [h('tr', {}, h('td', {colspan:7}, h('p', {style:'text-align:center;padding:1.2rem'}, 'Tiada pelajar sepadan dengan carian.')))]));
+  }
+  const search = h('input', {type:'search', placeholder:'Cari nama, no. matriks atau no. KP', value:ui.q, 'aria-label':'Cari pelajar'});
+  search.addEventListener('input', () => { ui.q = search.value; fill(); });
+  fill();
+  return [pageHead('Urus pelajar', 'Daftar pelajar secara pukal. Log masuk menggunakan no. matriks (ID) dan 4 digit akhir no. kad pengenalan (kata laluan).', btn('Daftar pelajar', 'plus', registerSheet, 'primary')),
+    h('div', {class:'toolbar'}, h('div', {class:'search-box'}, icon('search', 17), search), h('span', {class:'grow'}), h('small', {}, 'Dipaparkan '), total),
+    rows.length ? h('section', {class:'panel flush'}, h('div', {class:'table-wrap'}, h('table', {},
+      h('thead', {}, h('tr', {}, ['Nama', 'No. matriks', 'No. kad pengenalan', 'Akaun', 'Log masuk', 'Aktiviti terakhir', ''].map(t => h('th', {scope:'col'}, t)))), tbody)))
+      : empty('users', 'Belum ada pelajar', 'Tampal senarai nama, no. matriks dan no. KP daripada Google Sheet untuk mendaftar sehingga 100 pelajar sekali gus.', btn('Daftar pelajar', 'plus', registerSheet, 'primary'))];
+}
+function studentSwitch(r) {
+  const input = h('input', {type:'checkbox', role:'switch', checked:r.on, 'aria-label':'Akaun aktif: ' + r.name});
+  const text = h('span', {class:'sw-text'}, r.on ? 'Aktif' : 'Tidak aktif');
+  input.addEventListener('change', async () => {
+    const want = input.checked;
+    if (!want && !(await confirmBox('Nyahaktifkan ' + r.name + '?', 'Pelajar ini tidak akan dapat log masuk sehingga diaktifkan semula. Rekod pembelajaran tetap disimpan.', 'Nyahaktifkan', true))) { input.checked = true; return; }
+    text.textContent = want ? 'Aktif' : 'Tidak aktif';
+    await work(input, async () => {
+      try { await rpc('manageStudent', {id:r.id, active:want}); }
+      catch (e) { input.checked = r.on; text.textContent = r.on ? 'Aktif' : 'Tidak aktif'; throw e; }
+      await refresh(want ? 'Akaun diaktifkan.' : 'Akaun dinyahaktifkan.');
+    });
+  });
+  return h('label', {class:'switch'}, input, h('span', {class:'track'}), text);
+}
+function editStudentSheet(r) {
+  const name = h('input', {name:'name', maxlength:120, value:r.name, required:true});
+  const ic = h('input', {name:'ic', maxlength:14, value:r.ic || '', inputmode:'numeric', autocomplete:'off', placeholder:'12 digit, tanpa sempang'});
+  const submit = h('button', {type:'submit', class:'btn primary'}, icon('check'), h('span', {}, 'Simpan'));
+  const form = h('form', {class:'form', novalidate:true},
+    h('label', {class:'field'}, 'No. matriks (ID log masuk)', h('input', {value:r.id, disabled:true})),
+    h('label', {class:'field'}, 'Nama penuh', name),
+    h('label', {class:'field'}, 'No. kad pengenalan', ic),
+    h('p', {class:'note warn'}, icon('alert', 16), 'Menyimpan akan menetapkan semula kata laluan kepada 4 digit akhir no. kad pengenalan dan menamatkan sesi pelajar.'),
+    h('div', {class:'form-foot'}, h('button', {type:'button', class:'btn ghost', onclick:requestCloseSheet}, 'Batal'), submit));
+  form.onsubmit = e => {
+    e.preventDefault();
+    work(submit, async () => {
+      const icv = ic.value.replace(/[\s-]/g, '');
+      if (!name.value.trim()) { name.focus(); throw new Error('Masukkan nama pelajar.'); }
+      if (!/^\d{12}$/.test(icv)) { ic.focus(); throw new Error('No. kad pengenalan mesti 12 digit.'); }
+      await rpc('manageStudent', {id:r.id, mode:'update', name:name.value, ic:icv});
+      closeSheet();
+      await refresh('Maklumat pelajar dikemas kini.');
+    });
+  };
+  openSheet('Edit pelajar', 'No. matriks ' + r.id, form);
+}
+function registerSheet() {
+  const existing = new Set(S.data.students.map(s => String(s.id)));
+  const ta = h('textarea', {rows:8, placeholder:'Arwayne Bong Yue Hung\tDPMT 1/2026(14)-0003\t050817130279\nIrdina Firzanah binti Abdul Muin\tDPMT 1/2026(14)-0004\t060314121206',
+    style:'font-family:ui-monospace,Consolas,monospace;font-size:.86rem', 'aria-label':'Senarai pelajar'});
+  const summary = h('div', {class:'paste-sum'});
+  const preview = h('div');
+  const submit = h('button', {type:'submit', class:'btn primary', disabled:true}, icon('check'), h('span', {}, 'Daftar pelajar'));
+  let parsed = [];
+  function parse() {
+    const seen = new Set();
+    parsed = ta.value.split(/\r?\n/).filter(l => l.trim()).map((line, i) => {
+      let name = '', id = '', ic = '', error = '';
+      if (line.includes('\t')) {
+        const parts = line.split('\t').map(p => p.trim());
+        if (parts.slice(3).some(Boolean)) error = 'Lebih daripada tiga lajur';
+        name = parts[0] || ''; id = parts[1] || ''; ic = parts[2] || '';
+      } else {
+        const m = line.trim().match(/^(.+?)\s+(DPMT\s*\d+\/\d{4}\(\d+\)-\d+)\s+(\S+)$/i);
+        if (m) { name = m[1]; id = m[2]; ic = m[3]; } else error = 'Perlukan nama, no. matriks dan no. KP';
+      }
+      name = name.trim(); id = normMatric(id); ic = ic.replace(/[\s-]/g, '');
+      if (!error && !name) error = 'Nama kosong';
+      if (!error && name.length > 120) error = 'Nama melebihi 120 aksara';
+      if (!error && !MATRIC_RE.test(id)) error = 'Format mesti DPMT 1/2026(14)-0003';
+      if (!error && !/^\d{12}$/.test(ic)) error = 'No. KP mesti 12 digit';
+      let status = error ? 'error' : existing.has(id) ? 'exists' : seen.has(id) ? 'dup' : 'ok';
+      if (status === 'dup') error = 'No. matriks berulang';
+      seen.add(id);
+      return {n:i + 1, id, name, ic, status, error};
+    });
+    const c = k => parsed.filter(p => p.status === k).length;
+    const bad = c('error') + c('dup'), ok = c('ok');
+    summary.replaceChildren(...[
+      h('span', {class:'tag ok'}, ok + ' sedia didaftar'),
+      c('exists') ? h('span', {class:'tag muted'}, c('exists') + ' sudah wujud (dilangkau)') : null,
+      bad ? h('span', {class:'tag danger'}, bad + ' perlu dibetulkan') : null,
+      parsed.length > 100 ? h('span', {class:'tag danger'}, 'Melebihi 100 baris') : null].filter(Boolean));
+    summary.hidden = !parsed.length;
+    preview.replaceChildren(parsed.length ? h('div', {class:'preview'}, h('table', {},
+      h('thead', {}, h('tr', {}, ['#', 'Nama', 'No. matriks', 'No. KP', 'Status'].map(t => h('th', {}, t)))),
+      h('tbody', {}, parsed.slice(0, 150).map(p => h('tr', {}, h('td', {}, p.n), h('td', {}, p.name || '—'), h('td', {}, p.id || '—'), h('td', {}, p.ic || '—'),
+        h('td', {}, p.status === 'ok' ? h('span', {class:'tag ok'}, 'Baharu') : p.status === 'exists' ? h('span', {class:'tag muted'}, 'Sudah wujud') : h('span', {class:'tag danger'}, p.error))))))) : '');
+    submit.disabled = !ok || bad > 0 || parsed.length > 100;
+  }
+  ta.addEventListener('input', parse);
+  const form = h('form', {class:'form', novalidate:true},
+    h('ol', {class:'rules', style:'margin:0'},
+      h('li', {}, 'Dalam Google Sheet, pilih tiga lajur mengikut susunan: Nama penuh, No. matriks, No. kad pengenalan (tanpa tajuk lajur).'),
+      h('li', {}, 'Salin (Ctrl+C) dan tampal (Ctrl+V) di bawah. Sehingga 100 baris sekali.'),
+      h('li', {}, 'Log masuk pelajar: no. matriks sebagai ID, 4 digit akhir no. KP sebagai kata laluan.')),
+    h('label', {class:'field'}, 'Senarai pelajar', ta), summary, preview,
+    h('div', {class:'form-foot'}, h('button', {type:'button', class:'btn ghost', onclick:requestCloseSheet}, 'Batal'), submit));
+  summary.hidden = true;
+  form.onsubmit = e => {
+    e.preventDefault();
+    let resp = null;
+    work(submit, async () => {
+      resp = await rpc('addStudents', {students:parsed.filter(p => p.status === 'ok' || p.status === 'exists').map(p => ({id:p.id, name:p.name, ic:p.ic}))});
+      closeSheet();
+    }).then(async () => {
+      if (!resp) return;
+      await modal({title: resp.added.length + ' pelajar didaftarkan',
+        body:[h('p', {}, 'Pelajar log masuk menggunakan no. matriks sebagai ID dan 4 digit akhir no. kad pengenalan sebagai kata laluan.'),
+          resp.skipped.length ? h('p', {class:'note warn'}, icon('alert', 16), h('span', {}, 'No. matriks sedia ada dilangkau: ' + resp.skipped.join(', '))) : null],
+        actions:[{label:'Selesai', value:true, kind:'primary'}]});
+      await work(null, () => refresh());
+    });
+  };
+  openSheet('Daftar pelajar', 'Tampal terus daripada Google Sheet: nama, no. matriks dan no. kad pengenalan.', form, true);
+}
+
+/* ---- pentadbir ---- */
+function pwField(name, label) {
+  const input = h('input', {name, type:'password', required:true, minlength:6, maxlength:12, autocomplete:'new-password', spellcheck:'false'});
+  const toggle = h('button', {type:'button', class:'btn ghost sm', onclick:() => {
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    toggle.firstChild.textContent = show ? 'Sembunyi' : 'Tunjuk';
+  }}, h('span', {}, 'Tunjuk'));
+  return {input, node:h('label', {class:'field'}, label, h('div', {class:'row', style:'flex-wrap:nowrap'}, input, toggle), h('span', {class:'hint muted'}, '6 hingga 12 aksara. Boleh gabung huruf dan nombor.'))};
+}
+function adminAdmins() {
+  const me = S.data.user.id;
+  const list = (S.data.admins || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+  const activeN = list.filter(isActive).length;
+  const rows = list.map(a => {
+    const self = a.id === me;
+    const input = h('input', {type:'checkbox', role:'switch', checked:isActive(a), disabled:self, 'aria-label':'Akaun aktif: ' + a.name});
+    const text = h('span', {class:'sw-text'}, isActive(a) ? 'Aktif' : 'Tidak aktif');
+    input.addEventListener('change', async () => {
+      const want = input.checked;
+      if (!want && !(await confirmBox('Nyahaktifkan ' + a.name + '?', 'Pentadbir ini tidak akan dapat log masuk dan sesinya tamat serta-merta.', 'Nyahaktifkan', true))) { input.checked = true; return; }
+      text.textContent = want ? 'Aktif' : 'Tidak aktif';
+      await work(input, async () => {
+        try { await rpc('manageAdmin', {mode:'active', id:a.id, active:want}); }
+        catch (e) { input.checked = isActive(a); text.textContent = isActive(a) ? 'Aktif' : 'Tidak aktif'; throw e; }
+        await refresh(want ? 'Akaun diaktifkan.' : 'Akaun dinyahaktifkan.');
+      });
+    });
+    return h('tr', {},
+      h('td', {}, h('div', {class:'who'}, h('span', {class:'avatar sm soft'}, initials(a.name)), h('div', {}, h('strong', {}, a.name), self ? h('small', {}, 'Anda') : null))),
+      h('td', {class:'nowrap'}, a.id),
+      h('td', {}, h('label', {class:'switch'}, input, h('span', {class:'track'}), text)),
+      h('td', {}, h('button', {type:'button', class:'btn ghost sm', onclick:() => resetAdminSheet(a, self)}, icon('key', 15), h('span', {}, 'Tukar kata laluan'))));
+  });
+  return [pageHead('Urus pentadbir', 'Semua pentadbir mempunyai kuasa penuh. ID dan kata laluan pentadbir mesti 6 hingga 12 aksara.', btn('Tambah pentadbir', 'plus', addAdminSheet, 'primary')),
+    h('section', {class:'panel flush'}, h('div', {class:'table-wrap'}, h('table', {},
+      h('thead', {}, h('tr', {}, ['Nama', 'ID', 'Akaun', ''].map(t => h('th', {scope:'col'}, t)))), h('tbody', {}, rows)))),
+    h('p', {class:'note'}, icon('alert', 16), activeN + ' pentadbir aktif. Anda tidak boleh menyahaktifkan akaun sendiri. Jika semua pentadbir terlupa kata laluan, guna menu GCSF 2013 → Buka persediaan portal dalam Google Sheet.')];
+}
+function addAdminSheet() {
+  const id = h('input', {name:'id', required:true, minlength:6, maxlength:12, autocapitalize:'characters', spellcheck:'false', autocomplete:'off', placeholder:'Contoh: PENSYARAH1'});
+  const name = h('input', {name:'name', required:true, maxlength:120});
+  const pw = pwField('password', 'Kata laluan');
+  const submit = h('button', {type:'submit', class:'btn primary'}, icon('check'), h('span', {}, 'Tambah pentadbir'));
+  const form = h('form', {class:'form', novalidate:true},
+    h('label', {class:'field'}, 'ID pentadbir', id, h('span', {class:'hint muted'}, '6 hingga 12 aksara, huruf dan/atau nombor sahaja.')),
+    h('label', {class:'field'}, 'Nama penuh', name), pw.node,
+    h('div', {class:'form-foot'}, h('button', {type:'button', class:'btn ghost', onclick:requestCloseSheet}, 'Batal'), submit));
+  form.onsubmit = e => {
+    e.preventDefault();
+    work(submit, async () => {
+      const idv = id.value.trim().toUpperCase();
+      if (!/^[A-Z0-9]{6,12}$/.test(idv)) { id.focus(); throw new Error('ID mesti 6 hingga 12 aksara (huruf dan/atau nombor sahaja).'); }
+      if (!name.value.trim()) { name.focus(); throw new Error('Masukkan nama pentadbir.'); }
+      if (pw.input.value.length < 6 || pw.input.value.length > 12) { pw.input.focus(); throw new Error('Kata laluan mesti 6 hingga 12 aksara.'); }
+      await rpc('manageAdmin', {mode:'add', id:idv, name:name.value, password:pw.input.value});
+      closeSheet();
+      await refresh('Pentadbir ditambah. Beritahu mereka ID dan kata laluan.');
+    });
+  };
+  openSheet('Tambah pentadbir', 'Pentadbir baharu boleh log masuk melalui butang Pentadbir.', form);
+}
+function resetAdminSheet(a, self) {
+  const pw = pwField('password', 'Kata laluan baharu');
+  const submit = h('button', {type:'submit', class:'btn primary'}, icon('check'), h('span', {}, 'Simpan'));
+  const form = h('form', {class:'form', novalidate:true},
+    h('label', {class:'field'}, 'ID pentadbir', h('input', {value:a.id, disabled:true})), pw.node,
+    h('p', {class:'note warn'}, icon('alert', 16), self ? 'Anda akan dilog keluar dan perlu log masuk semula dengan kata laluan baharu.' : 'Sesi pentadbir ini tamat dan mereka perlu log masuk dengan kata laluan baharu.'),
+    h('div', {class:'form-foot'}, h('button', {type:'button', class:'btn ghost', onclick:requestCloseSheet}, 'Batal'), submit));
+  form.onsubmit = e => {
+    e.preventDefault();
+    work(submit, async () => {
+      if (pw.input.value.length < 6 || pw.input.value.length > 12) { pw.input.focus(); throw new Error('Kata laluan mesti 6 hingga 12 aksara.'); }
+      await rpc('manageAdmin', {mode:'reset', id:a.id, password:pw.input.value});
+      closeSheet();
+      if (self) { showLogin('Kata laluan ditukar. Sila log masuk semula.'); return; }
+      await refresh('Kata laluan ' + a.name + ' ditukar.');
+    });
+  };
+  openSheet('Tukar kata laluan', a.name, form);
+}
+
+/* ---- monitor ---- */
+function adminMonitor() {
+  const {d, pub, rows} = adminCalc();
+  const ui = S.ui.mon;
+  if (S.params.filter) ui.filter = S.params.filter;
+  const FILTERS = [['all', 'Semua', () => true], ['never', 'Belum log masuk', r => r.on && !r.logins], ['quiet', 'Senyap > 7 hari', r => r.on && r.quiet],
+    ['noquiz', 'Belum jawab ujian', r => r.on && !r.attempts.length], ['noprac', 'Belum buat latihan', r => r.on && !r.pr.length], ['inactive', 'Akaun tidak aktif', r => !r.on]];
+  const COLS = [['name', 'Pelajar', r => r.name.toLowerCase()], ['logins', 'Log masuk', r => r.logins], ['prog', 'Bahan selesai', r => r.prog],
+    ['prac', 'Latihan', r => r.pst.n], ['tests', 'Ujian', r => r.attempts.length], ['avg', 'Purata ujian', r => r.avg === null ? -1 : r.avg], ['last', 'Aktiviti terakhir', r => r.lastActivity || '']];
+  const filterBox = h('div', {class:'filters', role:'group', 'aria-label':'Tapis pelajar'});
+  const thead = h('thead');
+  const tbody = h('tbody');
+  const search = h('input', {type:'search', placeholder:'Cari nama atau no. matriks', value:ui.q, 'aria-label':'Cari pelajar'});
+  let current = [];
+  function draw() {
+    filterBox.replaceChildren(...FILTERS.map(([k, l, f]) => h('button', {type:'button', class:'filter', 'aria-pressed':String(ui.filter === k), onclick:() => { ui.filter = k; draw(); }}, l, h('span', {class:'count'}, rows.filter(f).length))));
+    thead.replaceChildren(h('tr', {}, COLS.map(([k, l]) => h('th', {scope:'col', 'aria-sort': ui.sort === k ? (ui.dir > 0 ? 'ascending' : 'descending') : null},
+      h('button', {type:'button', onclick:() => { ui.dir = ui.sort === k ? -ui.dir : (k === 'name' ? 1 : -1); ui.sort = k; draw(); }}, l, h('span', {class:'arrow'}, ui.sort === k ? (ui.dir > 0 ? '▲' : '▼') : '↕'))))));
+    const f = (FILTERS.find(x => x[0] === ui.filter) || FILTERS[0])[2], key = (COLS.find(c => c[0] === ui.sort) || COLS[0])[2], q = ui.q.trim().toLowerCase();
+    current = rows.filter(f).filter(r => (r.name + ' ' + r.id).toLowerCase().includes(q))
+      .sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * ui.dir || a.name.localeCompare(b.name); });
+    tbody.replaceChildren(...(current.length ? current.map(r => {
+      const tr = h('tr', {class:'clickable', tabindex:'0', 'aria-label':'Butiran ' + r.name, onclick:() => studentDetail(r), onkeydown:e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); studentDetail(r); } }},
+        h('td', {}, h('div', {class:'who'}, h('span', {class:'avatar sm soft'}, initials(r.name)), h('div', {}, h('strong', {}, r.name), h('small', {}, r.id + (r.on ? '' : ' · tidak aktif'))))),
+        h('td', {}, r.logins),
+        h('td', {}, h('div', {class:'prog'}, bar(r.prog), h('small', {}, r.doneN + '/' + pub.length))),
+        h('td', {}, r.pst.n ? h('span', {}, h('strong', {}, r.pst.n), ' ', levelTag(r.pst.level)) : h('span', {class:'muted'}, '—')),
+        h('td', {}, r.attempts.length),
+        h('td', {}, r.avg === null ? h('span', {class:'muted'}, '—') : h('span', {class:'tag ' + (r.avg >= 80 ? 'ok' : r.avg >= 50 ? 'warn' : 'danger')}, r.avg + '%')),
+        h('td', {class:'nowrap'}, h('span', {class:'dot-status' + (!r.logins ? ' never' : r.quiet ? ' quiet' : '')}), ago(r.lastActivity)));
+      return tr;
+    }) : [h('tr', {}, h('td', {colspan:7}, h('p', {style:'text-align:center;padding:1.4rem'}, 'Tiada pelajar dalam penapis ini.')))]));
+  }
+  search.addEventListener('input', () => { ui.q = search.value; draw(); });
+  draw();
+  const copyTable = e => copyText([['Nama', 'Log masuk', 'Bahan selesai', 'Latihan', 'Tahap latihan', 'Ujian', 'Purata ujian', 'Aktiviti terakhir', 'No. matriks', 'No. KP'].join('\t'), ...current.map(r =>
+    [r.name, r.logins, r.doneN + '/' + pub.length, r.pst.n, r.pst.level ? r.pst.level.label : '', r.attempts.length, r.avg === null ? '' : r.avg + '%', r.lastActivity ? fmtDate(r.lastActivity) : '', r.id, r.ic || ''].join('\t'))].join('\n'), e.currentTarget);
+  return [pageHead('Pemantauan pelajar', 'Klik mana-mana pelajar untuk melihat kemajuan unit, rekod latihan, keputusan ujian dan aktiviti terkini.',
+      h('button', {type:'button', class:'btn ghost', onclick:e => work(e.currentTarget, () => refresh('Data dikemas kini.'))}, icon('refresh', 16), h('span', {}, 'Segar semula'))),
+    filterBox,
+    h('div', {class:'toolbar'}, h('div', {class:'search-box'}, icon('search', 17), search), h('span', {class:'grow'}), btn('Salin jadual', 'copy', copyTable, 'ghost sm')),
+    h('section', {class:'panel flush'}, h('div', {class:'table-wrap'}, h('table', {}, thead, tbody))),
+    panel('Aktiviti portal terkini', feed(d.events, 100), h('small', {}, 'Sehingga 100 rekod'))];
+}
+const freshStudent = id => adminCalc().rows.find(x => x.id === id);
+function studentDetail(r) {
+  const d = S.data;
+  const done = new Set(r.completed);
+  const units = d.units.map((u, i) => {
+    const ms = d.materials.filter(m => m.unit === u.id && isActive(m));
+    return {u, i, total:ms.length, dn:ms.filter(m => done.has(m.id)).length};
+  }).filter(x => x.total);
+  const events = d.events.filter(e => e.student === r.id);
+  const content = h('div', {class:'stack'},
+    h('div', {class:'row'}, h('span', {class:'tag ' + (r.on ? 'ok' : 'muted')}, r.on ? 'Akaun aktif' : 'Akaun tidak aktif'),
+      h('span', {class:'tag sky'}, 'Log masuk terakhir: ' + (r.lastLogin ? fmtDate(r.lastLogin) : 'belum pernah'))),
+    h('div', {class:'row'}, h('span', {class:'tag muted'}, 'No. matriks: ' + r.id), h('span', {class:'tag muted'}, 'No. KP: ' + (r.ic || 'belum direkod'))),
+    stats([['Log masuk', r.logins, 'user'], ['Bahan selesai', r.doneN + ' / ' + adminCalc().pub.length, 'book'], ['Ujian dihantar', r.attempts.length, 'quiz'], ['Purata markah', r.avg === null ? '—' : r.avg + '%', 'trophy']]),
+    panel('Kemajuan mengikut unit', units.length ? h('div', {class:'unit-prog'}, units.map(x => h('div', {},
+      h('span', {class:'t'}, 'Unit ' + (x.i + 1) + ' · ' + x.u.title), bar(Math.round(100 * x.dn / x.total)), h('small', {style:'text-align:right;font-weight:700'}, x.dn + '/' + x.total))))
+      : h('p', {}, 'Belum ada bahan diterbitkan.')),
+    panel('Keputusan ujian', r.attempts.length ? h('div', {}, newest(r.attempts).map(a => {
+      const hasMeq = (d.quizzes.find(q => q.id === a.quiz) || {}).meq;
+      return h('div', {class:'list-row', style:'padding:.7rem 0'}, h('div', {class:'lr-main'}, h('strong', {}, quizTitle(a.quiz)), h('small', {}, fmtDate(a.date))),
+        isPending(a) ? h('span', {class:'tag warn'}, 'Perlu disemak')
+          : h('span', {class:'tag ' + (pct(a) >= 80 ? 'ok' : pct(a) >= 50 ? 'warn' : 'danger')}, a.score + '/' + a.total + ' · ' + pct(a) + '%'),
+        hasMeq ? h('button', {type:'button', class:'btn ghost sm', onclick:() => attemptSheet('quiz', a, () => studentDetail(freshStudent(r.id)))}, h('span', {}, isPending(a) ? 'Semak' : 'Lihat')) : null);
+    })) : h('p', {}, 'Belum menghantar sebarang ujian.')),
+    panel('Latihan', r.pr.length ? h('div', {},
+      h('div', {class:'row', style:'margin-bottom:.6rem'}, h('span', {class:'tag sky'}, r.pst.n + ' percubaan'), h('span', {class:'tag muted'}, r.pst.unique + ' latihan berbeza'),
+        h('span', {class:'tag muted'}, r.pst.avg === null ? 'Tiada markah auto (esei)' : 'Purata ' + r.pst.avg + '%'), levelTag(r.pst.level)),
+      practiceBreakdown(r.pr, r)) : h('p', {}, 'Belum membuat sebarang latihan.')),
+    panel('Aktiviti terkini', events.length ? feed(events.slice(0, 20), 20) : h('p', {}, 'Tiada aktiviti dalam 100 rekod terkini portal.')));
+  openSheet(r.name, 'No. matriks ' + r.id, content, true);
+}
+/* ================= PWA: sesi kekal, luar talian, pasang ================= */
+ICONS.download = 'M12 4v11M7 10.5l5 5 5-5M4 20h16';
+ICONS.share = 'M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1';
+let resuming = false;
+function resumeNote(text, ...extra) {
+  let note = $('resume-note');
+  if (!note) { note = h('div', {class:'resume-note', id:'resume-note', role:'status'}); $('login-form').before(note); }
+  note.replaceChildren(h('span', {style:'flex:1'}, text), ...extra);
+  $('login-form').hidden = true;
+}
+async function resume() {
+  if (IS_GAS || S.data) return;
+  const saved = loadSession();
+  if (!saved) return;
+  S.token = saved.token;
+  if (saved.role !== S.role) setRole(saved.role);
+  resuming = true;
+  const other = h('button', {type:'button', class:'more', onclick:() => showLogin()}, 'Guna akaun lain');
+  if (!navigator.onLine) { resumeNote('Sesi anda masih aktif. Portal dibuka sebaik sahaja sambungan internet pulih.', other); return; }
+  resumeNote('Membuka semula sesi anda…');
+  try {
+    const data = await rpc('dashboard');
+    if (!resuming) return;
+    resuming = false;
+    S.data = data;
+    $('resume-note')?.remove(); $('login-form').hidden = false;
+    enterApp();
+  } catch (error) {
+    if (!resuming) return;
+    const message = String((error && error.message) || error).replace(/^(Exception|Error):\s*/, '');
+    if (/Sesi tamat|Akses tidak dibenarkan/.test(message)) showLogin(message);
+    else resumeNote(message, h('button', {type:'button', class:'more', onclick:resume}, 'Cuba lagi'), other);
+  }
+}
+
+function netState() {
+  const off = !navigator.onLine;
+  document.body.classList.toggle('offline', off);
+  $('net').hidden = !off;
+  if (off) $('net').replaceChildren(icon('alert', 16), h('span', {}, 'Tiada sambungan internet. Paparan mungkin tidak terkini.'));
+}
+window.addEventListener('offline', netState);
+window.addEventListener('online', () => {
+  netState();
+  if (resuming) resume();
+  else if (S.data && !S.quiz) work(null, () => refresh());
+});
+
+let installEvt = null;
+const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IOS_KEY = 'gcsf2013.iosGuide';
+function paintInstall() {
+  const box = $('install-box'), items = [];
+  let hideIos = false;
+  try { hideIos = localStorage.getItem(IOS_KEY) === '0'; } catch (e) { hideIos = false; }
+  if (!IS_GAS && !standalone()) {
+    if (installEvt) {
+      items.push(btn('Pasang aplikasi Portal GCSF2013', 'download', async () => {
+        const ev = installEvt; installEvt = null;
+        try { ev.prompt(); await ev.userChoice; } catch (e) { /* dibatalkan */ }
+        paintInstall();
+      }, 'ghost block'));
+    } else if (isIOS && !hideIos) {
+      items.push(h('div', {class:'ios-guide'},
+        h('button', {type:'button', class:'x', 'aria-label':'Tutup panduan', onclick:() => { try { localStorage.setItem(IOS_KEY, '0'); } catch (e) { /* abaikan */ } paintInstall(); }}, icon('x', 16)),
+        h('strong', {}, 'Pasang di iPhone / iPad'),
+        h('ol', {},
+          h('li', {}, 'Buka pautan ini dalam Safari.'),
+          h('li', {}, 'Ketik butang Kongsi ', h('span', {class:'share'}, icon('share', 14)), ' di bawah skrin.'),
+          h('li', {}, 'Pilih "Add to Home Screen" (Tambah ke Skrin Utama), kemudian ketik Add.'))));
+    }
+  }
+  box.replaceChildren(...items);
+  box.hidden = !items.length;
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; paintInstall(); });
+window.addEventListener('appinstalled', () => { installEvt = null; paintInstall(); toast('Portal GCSF2013 dipasang pada peranti anda.'); });
+
+if (!IS_GAS && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* tiada SW: portal tetap berfungsi dalam talian */ }); });
+}
+netState();
+paintInstall();
+if (!IS_GAS && (!/^https?:\/\/[^\s]+\/exec$/.test(API_URL) || /TAMPAL/i.test(API_URL))) {
+  $('login-error').replaceChildren(icon('alert'), h('span', {}, 'Portal belum disambungkan ke pelayan. Pentadbir perlu menampal pautan /exec dalam fail config.js.'));
+}
+resume();
+</script>
+</body>
+</html>

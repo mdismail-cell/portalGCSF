@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+ <radialGradient id="bg" cx="0" cy="0" r="1.15" gradientUnits="objectBoundingBox">
+  <stop offset="0" stop-color="#1b5f6b"/><stop offset=".55" stop-color="#0e2f3d"/><stop offset="1" stop-color="#0a1f2c"/>
+ </radialGradient>
+ <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#8fe0c6"/><stop offset="1" stop-color="#3bb08f"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g transform="translate(0.0 0.0) scale(1.0)">
+ <circle cx="420" cy="430" r="150" fill="none" stroke="#8fe0c6" stroke-opacity=".16" stroke-width="3"/>
+ <circle cx="420" cy="430" r="210" fill="none" stroke="#8fe0c6" stroke-opacity=".08" stroke-width="3"/>
+ <text x="256" y="215" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="112" fill="#ffffff" letter-spacing="-3">GCSF</text>
+ <path d="M86 318 H186 l20 -62 l30 128 l28 -92 l16 26 H426" fill="none" stroke="url(#ln)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
